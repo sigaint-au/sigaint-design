@@ -97,6 +97,7 @@
     "bgColor-signal-muted": { "$type": "color", "$value": "{base.color.signal.0}" },
     "bgColor-signal-emphasis": { "$type": "color", "$value": "{base.color.signal.7}" },
     "borderColor-signal-muted": { "$type": "color", "$value": "rgba(14, 116, 144, 0.30)" },
+    "surface-header": { "$type": "color", "$value": "#FAFBFD" },
     "surface-terminal": { "$type": "color", "$value": "{base.color.obsidian.12}" },
     "fgColor-terminal": { "$type": "color", "$value": "{base.color.obsidian.inkDark}" },
     "borderColor-terminal": { "$type": "color", "$value": "{base.color.obsidian.8}" },

@@ -64,7 +64,7 @@
   - **Air-Gapped / Zero-CDN**: Self-host `@fontsource-variable/{inter,plus-jakarta-sans,jetbrains-mono}` WOFF2 files and use `.sg-grid-bg` (inline `data:image/svg+xml`). See `ai/component-recipes.md` Setup Options C & D.
   - **Non-Tailwind / Low-Level CSS**: Primer CSS custom properties remain available in `dist/css/sigaint-primer.css`.
 - **Color Theme**: **Arctic Blue & Obsidian** (`sigaint-dark`, `sigaint-light`, `sigaint-dark-hc`, `sigaint-light-hc`).
-  - **60 / 30 / 10 Visual Balance**: 60% calm page canvas (`bg-base-200`: `#F6F8FA` light / `#0B0F14` dark), 30% elevated cards & 1px borders (`bg-base-100`: `#FFFFFF` light / `#131920` dark; `border-base-300`), 10% Arctic Blue primary actions (`primary`) & Ice Cyan telemetry (`accent`).
+  - **60 / 30 / 10 Visual Balance**: 60% calm page canvas (`bg-base-200`: `#F6F8FA` light / `#0B0F14` dark), 30% elevated cards (`bg-base-100`: `#FFFFFF` light / `#131920` dark), 3rd-step table/card sub-bars (`--sg-surface-header` via `.table thead` / `.sg-table-bar` / `.sg-box-bar`: `#FAFBFD` light / `#1C242E` dark) & 1px borders (`border-base-300`), 10% Arctic Blue primary actions (`primary`) & Ice Cyan telemetry (`accent`).
   - **Default Theme Posture**:
     - Operational consoles, admin dashboards, CLI portals, heroes → default `data-theme="sigaint-dark"` (Obsidian `#0B0F14`).
     - Public consulting websites, documentation, blogs → default `data-theme="sigaint-light"` (or OS-adaptive via `sigaint-daisyui-plugin.css`).
@@ -104,7 +104,7 @@
    - **NEVER tile or repeat the Sigaint eye logo as a background wallpaper pattern.**
    - **NEVER place patterns behind data tables, logs, forms, or dense body copy.**
 8. **GitHub Primer UI Pattern Compliance** *(see `ai/primer-patterns.md`)*:
-   - **Layouts & Surface Nesting**: Use Primer `PageLayout`, `SplitPageLayout` (`drawer lg:drawer-open`), or 12-col Bento (overviews only). Exactly **1 `PageHeader`** per view; never place `PageHeader` inside a modal or card. Never nest a bordered `bg-base-100` table inside a padded card—use a flush **Titled Table Card (Primer Box)**.
+   - **Layouts & Surface Nesting**: Use Primer `PageLayout`, `SplitPageLayout` (`drawer lg:drawer-open`), or 12-col Bento (overviews only). Exactly **1 `PageHeader`** per view; never place `PageHeader` inside a modal or card. Never nest a bordered `bg-base-100` table inside a padded card—use a flush **Titled Table Card (Primer Box)** with `.sg-box-bar` / `.sg-table-bar` and calibrated `.table thead` (never put `bg-base-200` on `<thead>` or table footers).
    - **Action Hierarchy**: Max **1 `btn-primary`** per group/header/dialog. Use calibrated **`.tabs-box`** for segmented mode switches (never `join` + `btn-primary`). Put primary rightmost in `PageHeader` and `modal-action` (Cancel `btn` left, Primary/Danger right); left-aligned (`Save changes` left) in vertical settings forms.
    - **Destructive Actions**: Irreversible operations (`Revoke`, `Delete`, `Terminate`) MUST prompt a confirmation `<dialog class="modal">` stating concrete consequences.
    - **Forms & Banners**: Always use visible `<label for="...">` (never placeholder-only inputs), **never disable submit buttons prematurely**, show inline field errors below invalid inputs, and show **max 1 page-level banner (`alert-soft`) at a time** (never stack banners).
@@ -145,7 +145,7 @@ Mandatory behavioral & structural rules for AI agents building Sigaint UIs with 
 | **12-Col Bento** | Executive / operational overview (3–8 asymmetric tiles) | `grid grid-cols-1 lg:grid-cols-12 gap-4` with 1 dominant tile (`lg:col-span-7` + `.sg-accent-top`) + supporting `card-border` tiles |
 
 - **Strict `PageHeader` Rule**: Exactly **1** `PageHeader` per view. **NEVER** place a `PageHeader` inside a modal, drawer, or card.
-- **Surface Nesting Invariant**: Sigaint uses 2 calibrated surfaces (`bg-base-200` canvas/headers/recessed wells and `bg-base-100` elevated cards/tables/modals). **NEVER** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`). Inside `bg-base-100` cards/modals, keep inputs `bg-base-100 border-base-300`, and put recessed preview/detail wells and modal footer bars on `bg-base-200`.
+- **Surface Nesting Invariant**: Sigaint uses 3 calibrated surfaces: `bg-base-200` (page canvas & recessed detail wells), `bg-base-100` (elevated cards, table bodies, modals, and inputs), and `--sg-surface-header` / `--sg-surface-subtle` (automatic on `.table thead`/`tfoot` and via `.sg-table-bar` / `.sg-box-bar` for table footers, card sub-bars, and modal/drawer footers — `#1C242E` dark, `#131920` dark-hc, `#FAFBFD` light, `#FFFFFF` light-hc). **NEVER** put `bg-base-200` on `<thead>` or table footers, and **NEVER** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`).
 
 ---
 
@@ -196,16 +196,19 @@ Mandatory behavioral & structural rules for AI agents building Sigaint UIs with 
 
 Primary component framework: **DaisyUI v5** (Tailwind CSS v4) styled with **GitHub Primer's** visual discipline (`--border: 1px`, `--depth: 0`, `--noise: 0`). Low-level Primer CSS variables (`dist/css/sigaint-primer.css`) are also listed for custom CSS / non-Tailwind surfaces.
 
-## 1. Surfaces & Elevation (True Primer Layering in Light & Dark)
+## 1. Surfaces & Elevation (3-Surface Primer Layering in Light & Dark)
 
-| UI Intent | DaisyUI v5 Utility (Primary) | DaisyUI CSS Variable | Primer CSS Variable | `sigaint-light` | `sigaint-dark` (Obsidian) |
+| UI Intent | DaisyUI v5 Utility / Helper | CSS Variable | Primer CSS Variable | `sigaint-light` / `-hc` | `sigaint-dark` / `-hc` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Page Canvas / Box & Table Headers | `bg-base-200` | `--color-base-200` | `--bgColor-muted` *(Light)* / `--bgColor-default` *(Dark)* | `#F6F8FA` | `#0B0F14` |
-| Cards / Modals / Tables / Primary Surfaces | `bg-base-100` | `--color-base-100` | `--bgColor-default` *(Light)* / `--bgColor-muted` *(Dark)* | `#FFFFFF` | `#131920` |
-| 1px Hairline Border / Dividers | `border-base-300` | `--color-base-300` | `--borderColor-default` | `#D0D9E2` | `#27313E` |
-| Terminal / Code Block *(always dark)* | `bg-neutral text-neutral-content` | `--color-neutral` | `--sigaint-surface-terminal` | `#070A0E` | `#070A0E` |
-| Primary Ink | `text-base-content` | `--color-base-content` | `--fgColor-default` | `#0D131A` | `#E6EDF3` |
-| Muted / Metadata Ink | `text-base-content/70` | — | `--fgColor-muted` | `#526071` | `#8B9BB0` |
+| Page Canvas & Recessed Wells | `bg-base-200` | `--color-base-200` | `--bgColor-muted` *(Light)* / `--bgColor-default` *(Dark)* | `#F6F8FA` / `#F2F5F8` | `#0B0F14` / `#030508` |
+| Elevated Cards / Modals / Table Bodies | `bg-base-100` | `--color-base-100` | `--bgColor-default` *(Light)* / `--bgColor-muted` *(Dark)* | `#FFFFFF` / `#FFFFFF` | `#131920` / `#0C1117` |
+| Table `<thead>` / `<tfoot>` & Card Sub-Bars | `.sg-table-bar`, `.sg-box-bar` *(automatic on `.table thead`/`tfoot`)* | `--sg-surface-header` *(alias `--sg-surface-subtle`)* | `--sigaint-surface-header` | `#FAFBFD` / `#FFFFFF` | `#1C242E` / `#131920` |
+| 1px Hairline Border / Dividers | `border-base-300` | `--color-base-300` | `--borderColor-default` | `#D0D9E2` / `#526071` | `#27313E` / `#5B6D82` |
+| Terminal / Code Block *(always dark)* | `bg-neutral text-neutral-content` | `--color-neutral` | `--sigaint-surface-terminal` | `#070A0E` / `#070A0E` | `#070A0E` / `#000000` |
+| Primary Ink | `text-base-content` | `--color-base-content` | `--fgColor-default` | `#0D131A` / `#05080D` | `#E6EDF3` / `#FFFFFF` |
+| Muted / Metadata Ink | `text-base-content/70` | — | `--fgColor-muted` | `#526071` / `#364252` | `#8B9BB0` / `#B8C5D6` |
+
+> **Never put `bg-base-200` on `<thead>`, table footers, or card sub-bars.** In dark mode `bg-base-200` drops back to the `#0B0F14` canvas; in light mode it merges with `#F6F8FA`. Let calibrated `.table thead` / `.table tfoot` and `.sg-table-bar` / `.sg-box-bar` apply `--sg-surface-header` automatically.
 
 ## 2. Brand Accents & Semantic Statuses
 
@@ -399,12 +402,12 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
 
 ## 2. Titled Table Card — Primer Box + Inline Expandable Row
 
-> **Surface Nesting Rule**: Never nest a bordered `bg-base-100` table inside a padded card (creates double borders). Use a single flush **Primer Box** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`) with a header bar and full-bleed `<table class="table table-sm">` underneath.
+> **Surface Nesting Rule**: Never nest a bordered `bg-base-100` table inside a padded card (creates double borders). Use a single flush **Primer Box** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`) with a `.sg-box-bar` header, a full-bleed `<table class="table table-sm">` (calibrated automatically via `--sg-surface-header` — **never** put `bg-base-200` on `<thead>` or table footers), and a `.sg-table-bar` pagination/footer bar underneath.
 
 ```html
 <section class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
-  <!-- Primer Box Header Bar -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
+  <!-- Primer Box Header Bar (.sg-box-bar uses 3rd surface token --sg-surface-header) -->
+  <div class="sg-box-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
     <div class="flex items-center gap-2">
       <h2 class="sg-heading text-sm font-bold">Managed fleet nodes</h2>
       <span class="badge badge-ghost badge-sm font-mono tabular-nums">48</span>
@@ -415,10 +418,10 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
     </div>
   </div>
 
-  <!-- Flush Full-Bleed Table -->
+  <!-- Flush Full-Bleed Table (<thead> calibrated automatically via --sg-surface-header; never add bg-base-200) -->
   <div class="overflow-x-auto">
     <table class="table table-sm">
-      <thead class="bg-base-200 text-xs text-base-content/70">
+      <thead class="text-xs">
         <tr>
           <th class="w-8"><span class="sr-only">Expand</span></th>
           <th>Managed host</th>
@@ -473,6 +476,15 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- Table Pagination / Footer Bar (.sg-table-bar uses --sg-surface-header — never bg-base-200) -->
+  <div class="sg-table-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-base-300 text-xs">
+    <span class="font-mono tabular-nums text-base-content/70">Showing 1–25 of 48</span>
+    <div class="join">
+      <button type="button" class="btn btn-xs join-item" disabled>Previous</button>
+      <button type="button" class="btn btn-xs join-item">Next</button>
+    </div>
   </div>
 </section>
 ```
@@ -543,7 +555,7 @@ Because `--color-neutral` is `#070A0E` and `--color-neutral-content` is `#E6EDF3
 
 ## 6. Primer-Compliant Form, HTMX `<dialog>` Confirmation & Destructive Modal
 
-> **Primer Rules**: Always pair inputs with `<label for="...">`, keep inputs `bg-base-100 border-base-300`, put modal/form footer bars on `bg-base-200`, never preemptively disable submit buttons, order dialog actions right-aligned (`Cancel` left, `Primary`/`Error` right), and replace `window.confirm()` with native `<dialog class="modal">`.
+> **Primer Rules**: Always pair inputs with `<label for="...">`, keep inputs `bg-base-100 border-base-300`, put modal/drawer footer bars on `.sg-box-bar` (`--sg-surface-header`), never preemptively disable submit buttons, order dialog actions right-aligned (`Cancel` left, `Primary`/`Error` right), and replace `window.confirm()` with native `<dialog class="modal">`.
 
 ```html
 <!-- Settings Form (left-aligned Save primary action per Primer settings pattern) -->
@@ -579,7 +591,7 @@ Because `--color-neutral` is `#070A0E` and `--color-neutral-content` is `#E6EDF3
       <h3 id="confirm-title" class="sg-heading text-lg font-bold">Revoke API key "prod-deploy-01"?</h3>
       <p id="confirm-body" class="text-sm text-base-content/75"></p>
     </div>
-    <div class="modal-action m-0 px-5 py-3 bg-base-200 border-t border-base-300">
+    <div class="modal-action m-0 px-5 py-3 sg-box-bar border-t border-base-300">
       <form method="dialog" class="flex gap-2">
         <button class="btn btn-sm">Cancel</button>
         <button type="button" id="confirm-accept" class="btn btn-error btn-sm">Revoke API key</button>
@@ -735,7 +747,7 @@ Active `.menu-active` / `[aria-current="page"]` renders authentic GitHub Primer 
           IPv4: 198.51.100.42 · Kernel: 6.12.8-lts · Uptime: 142d 08h 19m
         </div>
       </div>
-      <div class="px-5 py-3 bg-base-200 border-t border-base-300 flex justify-end gap-2">
+      <div class="sg-box-bar px-5 py-3 border-t border-base-300 flex justify-end gap-2">
         <label for="inspect-drawer" class="btn btn-sm">Close</label>
         <button type="button" class="btn btn-primary btn-sm">Sync policy</button>
       </div>
@@ -945,7 +957,7 @@ skill directory:
 - **Arctic Blue (`primary`)**: Primary CTAs (`btn-primary`), active nav, focus rings.
 - **Ice Cyan (`accent`)**: Telemetry, live counters, version pills (`badge badge-soft badge-accent`), CLI refs — never primary page CTAs.
 - **Obsidian Terminal (`neutral`)**: `mockup-code bg-neutral text-neutral-content` stays dark-anchored (`#070A0E`) across both Light and Dark themes.
-- **True Primer Surface Elevation**: Page canvas & table/box headers use `bg-base-200` (`#F6F8FA` light / `#0B0F14` dark); cards, tables, and modals lift to `bg-base-100` (`#FFFFFF` light / `#131920` dark) with `1px` `border-base-300` hairlines (`card card-border bg-base-100 border-base-300`, flat `--depth: 0`); reserve shadows for modals/dropdowns.
+- **3-Surface Primer Elevation**: Page canvas & recessed wells use `bg-base-200` (`#F6F8FA` light / `#0B0F14` dark); cards, table bodies, and modals lift to `bg-base-100` (`#FFFFFF` light / `#131920` dark) with `1px` `border-base-300` hairlines (`card card-border bg-base-100 border-base-300`, flat `--depth: 0`); table `<thead>`/`<tfoot>` and card/modal sub-bars use the 3rd surface token `--sg-surface-header` / `--sg-surface-subtle` (`#FAFBFD` light / `#1C242E` dark / `#FFFFFF` light-hc / `#131920` dark-hc) automatically on `.table thead` and via `.sg-table-bar` / `.sg-box-bar` — **never** put `bg-base-200` on `<thead>` or table footers. Reserve shadows for modals/dropdowns.
 - **Icons**: **Lucide Icons** only (`stroke-width="1.5"`, `16px`/`20px`/`24px`).
 - **Typography**: `.sg-heading` (`Arboria` / `Plus Jakarta Sans`) on `h1`–`h3`; `Inter` on body/UI; `font-mono tabular-nums` (`JetBrains Mono`) on IPs, CIDRs, timestamps, metrics, and code.
 
@@ -1371,7 +1383,7 @@ skill directory:
     "version": "3.0.0",
     "architecture": "GitHub Primer Functional Tokens",
     "palette": "Arctic Blue & Obsidian",
-    "generatedAt": "2026-12-09T03:13:44.477Z"
+    "generatedAt": "2026-12-09T03:44:47.893Z"
   },
   "base": {
     "base.color.white": "#FFFFFF",
@@ -1623,6 +1635,7 @@ skill directory:
       "sigaint.bgColor-signal-muted": "#ECFEFF",
       "sigaint.bgColor-signal-emphasis": "#0E7490",
       "sigaint.borderColor-signal-muted": "rgba(14, 116, 144, 0.30)",
+      "sigaint.surface-header": "#FAFBFD",
       "sigaint.surface-terminal": "#070A0E",
       "sigaint.fgColor-terminal": "#E6EDF3",
       "sigaint.borderColor-terminal": "#27313E",
@@ -1708,6 +1721,7 @@ skill directory:
       "sigaint.bgColor-signal-muted": "#CFFAFE",
       "sigaint.bgColor-signal-emphasis": "#155E75",
       "sigaint.borderColor-signal-muted": "#155E75",
+      "sigaint.surface-header": "#FFFFFF",
       "sigaint.surface-terminal": "#030508",
       "sigaint.fgColor-terminal": "#FFFFFF",
       "sigaint.borderColor-terminal": "#526071",
@@ -1793,6 +1807,7 @@ skill directory:
       "sigaint.bgColor-signal-muted": "rgba(34, 211, 238, 0.14)",
       "sigaint.bgColor-signal-emphasis": "#0891B2",
       "sigaint.borderColor-signal-muted": "rgba(34, 211, 238, 0.34)",
+      "sigaint.surface-header": "#1C242E",
       "sigaint.surface-terminal": "#070A0E",
       "sigaint.fgColor-terminal": "#E6EDF3",
       "sigaint.borderColor-terminal": "#27313E",
@@ -1878,6 +1893,7 @@ skill directory:
       "sigaint.bgColor-signal-muted": "rgba(103, 232, 249, 0.18)",
       "sigaint.bgColor-signal-emphasis": "#0891B2",
       "sigaint.borderColor-signal-muted": "#67E8F9",
+      "sigaint.surface-header": "#131920",
       "sigaint.surface-terminal": "#000000",
       "sigaint.fgColor-terminal": "#FFFFFF",
       "sigaint.borderColor-terminal": "#5B6D82",

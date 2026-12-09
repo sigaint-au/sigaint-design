@@ -281,6 +281,7 @@
   --sigaint-bgColor-signal-muted: #ECFEFF;
   --sigaint-bgColor-signal-emphasis: #0E7490;
   --sigaint-borderColor-signal-muted: rgba(14, 116, 144, 0.30);
+  --sigaint-surface-header: #FAFBFD;
   --sigaint-surface-terminal: #070A0E;
   --sigaint-fgColor-terminal: #E6EDF3;
   --sigaint-borderColor-terminal: #27313E;
@@ -369,6 +370,7 @@
   --sigaint-bgColor-signal-muted: #CFFAFE;
   --sigaint-bgColor-signal-emphasis: #155E75;
   --sigaint-borderColor-signal-muted: #155E75;
+  --sigaint-surface-header: #FFFFFF;
   --sigaint-surface-terminal: #030508;
   --sigaint-fgColor-terminal: #FFFFFF;
   --sigaint-borderColor-terminal: #526071;
@@ -457,6 +459,7 @@
   --sigaint-bgColor-signal-muted: rgba(34, 211, 238, 0.14);
   --sigaint-bgColor-signal-emphasis: #0891B2;
   --sigaint-borderColor-signal-muted: rgba(34, 211, 238, 0.34);
+  --sigaint-surface-header: #1C242E;
   --sigaint-surface-terminal: #070A0E;
   --sigaint-fgColor-terminal: #E6EDF3;
   --sigaint-borderColor-terminal: #27313E;
@@ -546,6 +549,7 @@
     --sigaint-bgColor-signal-muted: rgba(34, 211, 238, 0.14);
     --sigaint-bgColor-signal-emphasis: #0891B2;
     --sigaint-borderColor-signal-muted: rgba(34, 211, 238, 0.34);
+    --sigaint-surface-header: #1C242E;
     --sigaint-surface-terminal: #070A0E;
     --sigaint-fgColor-terminal: #E6EDF3;
     --sigaint-borderColor-terminal: #27313E;
@@ -634,6 +638,7 @@
   --sigaint-bgColor-signal-muted: rgba(103, 232, 249, 0.18);
   --sigaint-bgColor-signal-emphasis: #0891B2;
   --sigaint-borderColor-signal-muted: #67E8F9;
+  --sigaint-surface-header: #131920;
   --sigaint-surface-terminal: #000000;
   --sigaint-fgColor-terminal: #FFFFFF;
   --sigaint-borderColor-terminal: #5B6D82;
@@ -722,6 +727,7 @@
     --sigaint-bgColor-signal-muted: rgba(103, 232, 249, 0.18);
     --sigaint-bgColor-signal-emphasis: #0891B2;
     --sigaint-borderColor-signal-muted: #67E8F9;
+    --sigaint-surface-header: #131920;
     --sigaint-surface-terminal: #000000;
     --sigaint-fgColor-terminal: #FFFFFF;
     --sigaint-borderColor-terminal: #5B6D82;
@@ -926,7 +932,7 @@ a:hover {
   justify-content: space-between;
   gap: var(--base-size-12);
   padding: var(--base-size-12) var(--sigaint-density-pad-card);
-  background-color: var(--bgColor-muted);
+  background-color: var(--sigaint-surface-header);
   border-bottom: var(--borderWidth-thin) solid var(--borderColor-default);
 }
 .sg-box-body {
@@ -1048,7 +1054,7 @@ a:hover {
   letter-spacing: var(--text-kicker-letterSpacing);
   text-transform: uppercase;
   color: var(--fgColor-muted);
-  background-color: var(--bgColor-muted);
+  background-color: var(--sigaint-surface-header);
   border-bottom: var(--borderWidth-thin) solid var(--borderColor-default);
 }
 .sg-table td {

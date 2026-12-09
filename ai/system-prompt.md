@@ -13,7 +13,7 @@
   - **Air-Gapped / Zero-CDN**: Self-host `@fontsource-variable/{inter,plus-jakarta-sans,jetbrains-mono}` WOFF2 files and use `.sg-grid-bg` (inline `data:image/svg+xml`). See `ai/component-recipes.md` Setup Options C & D.
   - **Non-Tailwind / Low-Level CSS**: Primer CSS custom properties remain available in `dist/css/sigaint-primer.css`.
 - **Color Theme**: **Arctic Blue & Obsidian** (`sigaint-dark`, `sigaint-light`, `sigaint-dark-hc`, `sigaint-light-hc`).
-  - **60 / 30 / 10 Visual Balance**: 60% calm page canvas (`bg-base-200`: `#F6F8FA` light / `#0B0F14` dark), 30% elevated cards & 1px borders (`bg-base-100`: `#FFFFFF` light / `#131920` dark; `border-base-300`), 10% Arctic Blue primary actions (`primary`) & Ice Cyan telemetry (`accent`).
+  - **60 / 30 / 10 Visual Balance**: 60% calm page canvas (`bg-base-200`: `#F6F8FA` light / `#0B0F14` dark), 30% elevated cards (`bg-base-100`: `#FFFFFF` light / `#131920` dark), 3rd-step table/card sub-bars (`--sg-surface-header` via `.table thead` / `.sg-table-bar` / `.sg-box-bar`: `#FAFBFD` light / `#1C242E` dark) & 1px borders (`border-base-300`), 10% Arctic Blue primary actions (`primary`) & Ice Cyan telemetry (`accent`).
   - **Default Theme Posture**:
     - Operational consoles, admin dashboards, CLI portals, heroes → default `data-theme="sigaint-dark"` (Obsidian `#0B0F14`).
     - Public consulting websites, documentation, blogs → default `data-theme="sigaint-light"` (or OS-adaptive via `sigaint-daisyui-plugin.css`).
@@ -53,7 +53,7 @@
    - **NEVER tile or repeat the Sigaint eye logo as a background wallpaper pattern.**
    - **NEVER place patterns behind data tables, logs, forms, or dense body copy.**
 8. **GitHub Primer UI Pattern Compliance** *(see `ai/primer-patterns.md`)*:
-   - **Layouts & Surface Nesting**: Use Primer `PageLayout`, `SplitPageLayout` (`drawer lg:drawer-open`), or 12-col Bento (overviews only). Exactly **1 `PageHeader`** per view; never place `PageHeader` inside a modal or card. Never nest a bordered `bg-base-100` table inside a padded card—use a flush **Titled Table Card (Primer Box)**.
+   - **Layouts & Surface Nesting**: Use Primer `PageLayout`, `SplitPageLayout` (`drawer lg:drawer-open`), or 12-col Bento (overviews only). Exactly **1 `PageHeader`** per view; never place `PageHeader` inside a modal or card. Never nest a bordered `bg-base-100` table inside a padded card—use a flush **Titled Table Card (Primer Box)** with `.sg-box-bar` / `.sg-table-bar` and calibrated `.table thead` (never put `bg-base-200` on `<thead>` or table footers).
    - **Action Hierarchy**: Max **1 `btn-primary`** per group/header/dialog. Use calibrated **`.tabs-box`** for segmented mode switches (never `join` + `btn-primary`). Put primary rightmost in `PageHeader` and `modal-action` (Cancel `btn` left, Primary/Danger right); left-aligned (`Save changes` left) in vertical settings forms.
    - **Destructive Actions**: Irreversible operations (`Revoke`, `Delete`, `Terminate`) MUST prompt a confirmation `<dialog class="modal">` stating concrete consequences.
    - **Forms & Banners**: Always use visible `<label for="...">` (never placeholder-only inputs), **never disable submit buttons prematurely**, show inline field errors below invalid inputs, and show **max 1 page-level banner (`alert-soft`) at a time** (never stack banners).

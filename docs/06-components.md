@@ -52,7 +52,7 @@ Pair with live status dots: `<span class="status status-success status-xs"></spa
 
 Wrap tables in `overflow-x-auto rounded-box border border-base-300 bg-base-100`:
 - Use `table table-sm` for operational consoles and `table table-md` for documentation/marketing tables.
-- Style headers with `bg-base-200 text-xs uppercase tracking-wider text-base-content/65`.
+- Do **not** add `bg-base-200` to `<thead>` or table footers: `sigaint-daisyui-components.css` automatically styles `.table thead` and `.table tfoot` using the 3rd surface step `--sg-surface-header` (`#1C242E` dark / `#131920` dark-hc / `#FAFBFD` light / `#FFFFFF` light-hc) with `1px` `border-base-300` dividers and semibold muted ink. Use `.sg-box-bar` / `.sg-table-bar` for card headers and table pagination footers.
 - Apply `font-mono tabular-nums` to every IP address, CIDR, kernel version, uptime, and metric cell.
 
 ---

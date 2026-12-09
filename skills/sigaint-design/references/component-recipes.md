@@ -96,12 +96,12 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
 
 ## 2. Titled Table Card — Primer Box + Inline Expandable Row
 
-> **Surface Nesting Rule**: Never nest a bordered `bg-base-100` table inside a padded card (creates double borders). Use a single flush **Primer Box** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`) with a header bar and full-bleed `<table class="table table-sm">` underneath.
+> **Surface Nesting Rule**: Never nest a bordered `bg-base-100` table inside a padded card (creates double borders). Use a single flush **Primer Box** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`) with a `.sg-box-bar` header, a full-bleed `<table class="table table-sm">` (calibrated automatically via `--sg-surface-header` — **never** put `bg-base-200` on `<thead>` or table footers), and a `.sg-table-bar` pagination/footer bar underneath.
 
 ```html
 <section class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
-  <!-- Primer Box Header Bar -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
+  <!-- Primer Box Header Bar (.sg-box-bar uses 3rd surface token --sg-surface-header) -->
+  <div class="sg-box-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
     <div class="flex items-center gap-2">
       <h2 class="sg-heading text-sm font-bold">Managed fleet nodes</h2>
       <span class="badge badge-ghost badge-sm font-mono tabular-nums">48</span>
@@ -112,10 +112,10 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
     </div>
   </div>
 
-  <!-- Flush Full-Bleed Table -->
+  <!-- Flush Full-Bleed Table (<thead> calibrated automatically via --sg-surface-header; never add bg-base-200) -->
   <div class="overflow-x-auto">
     <table class="table table-sm">
-      <thead class="bg-base-200 text-xs text-base-content/70">
+      <thead class="text-xs">
         <tr>
           <th class="w-8"><span class="sr-only">Expand</span></th>
           <th>Managed host</th>
@@ -170,6 +170,15 @@ Never hand-edit `dist/css/sigaint-daisyui-plugin.css`. Set the initial theme att
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- Table Pagination / Footer Bar (.sg-table-bar uses --sg-surface-header — never bg-base-200) -->
+  <div class="sg-table-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-base-300 text-xs">
+    <span class="font-mono tabular-nums text-base-content/70">Showing 1–25 of 48</span>
+    <div class="join">
+      <button type="button" class="btn btn-xs join-item" disabled>Previous</button>
+      <button type="button" class="btn btn-xs join-item">Next</button>
+    </div>
   </div>
 </section>
 ```
@@ -240,7 +249,7 @@ Because `--color-neutral` is `#070A0E` and `--color-neutral-content` is `#E6EDF3
 
 ## 6. Primer-Compliant Form, HTMX `<dialog>` Confirmation & Destructive Modal
 
-> **Primer Rules**: Always pair inputs with `<label for="...">`, keep inputs `bg-base-100 border-base-300`, put modal/form footer bars on `bg-base-200`, never preemptively disable submit buttons, order dialog actions right-aligned (`Cancel` left, `Primary`/`Error` right), and replace `window.confirm()` with native `<dialog class="modal">`.
+> **Primer Rules**: Always pair inputs with `<label for="...">`, keep inputs `bg-base-100 border-base-300`, put modal/drawer footer bars on `.sg-box-bar` (`--sg-surface-header`), never preemptively disable submit buttons, order dialog actions right-aligned (`Cancel` left, `Primary`/`Error` right), and replace `window.confirm()` with native `<dialog class="modal">`.
 
 ```html
 <!-- Settings Form (left-aligned Save primary action per Primer settings pattern) -->
@@ -276,7 +285,7 @@ Because `--color-neutral` is `#070A0E` and `--color-neutral-content` is `#E6EDF3
       <h3 id="confirm-title" class="sg-heading text-lg font-bold">Revoke API key "prod-deploy-01"?</h3>
       <p id="confirm-body" class="text-sm text-base-content/75"></p>
     </div>
-    <div class="modal-action m-0 px-5 py-3 bg-base-200 border-t border-base-300">
+    <div class="modal-action m-0 px-5 py-3 sg-box-bar border-t border-base-300">
       <form method="dialog" class="flex gap-2">
         <button class="btn btn-sm">Cancel</button>
         <button type="button" id="confirm-accept" class="btn btn-error btn-sm">Revoke API key</button>
@@ -432,7 +441,7 @@ Active `.menu-active` / `[aria-current="page"]` renders authentic GitHub Primer 
           IPv4: 198.51.100.42 · Kernel: 6.12.8-lts · Uptime: 142d 08h 19m
         </div>
       </div>
-      <div class="px-5 py-3 bg-base-200 border-t border-base-300 flex justify-end gap-2">
+      <div class="sg-box-bar px-5 py-3 border-t border-base-300 flex justify-end gap-2">
         <label for="inspect-drawer" class="btn btn-sm">Close</label>
         <button type="button" class="btn btn-primary btn-sm">Sync policy</button>
       </div>

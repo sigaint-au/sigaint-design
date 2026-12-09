@@ -20,6 +20,7 @@ Sigaint v3.0 introduces **Arctic Blue & Obsidian**, built directly on GitHub Pri
 | Card / Chrome | `--bgColor-muted` | `#F6F8FA` | `#131920` | `#F2F5F8` | `#0C1117` |
 | Recessed / Input | `--bgColor-inset` | `#EAEFF4` | `#070A0E` | `#E5ECF2` | `#000000` |
 | Row Hover / Elevated | `--bgColor-emphasis-subtle` | `#EEF2F6` | `#1C242E` | `#E5ECF2` | `#161E29` |
+| Table Header / Sub-Bar | `--sigaint-surface-header` (`--sg-surface-header`) | `#FAFBFD` | `#1C242E` | `#FFFFFF` | `#131920` |
 | Terminal / Code | `--sigaint-surface-terminal` | `#070A0E` | `#070A0E` | `#030508` | `#000000` |
 | Primary Ink | `--fgColor-default` | `#0D131A` | `#E6EDF3` | `#05080D` | `#FFFFFF` |
 | Muted Ink | `--fgColor-muted` | `#526071` | `#8B9BB0` | `#364252` | `#B8C5D6` |

@@ -11,6 +11,7 @@
   --color-surface: var(--bgColor-muted);
   --color-inset: var(--bgColor-inset);
   --color-elevated: var(--bgColor-emphasis-subtle);
+  --color-surface-header: var(--sigaint-surface-header);
   --color-terminal: var(--sigaint-surface-terminal);
 
   --color-ink: var(--fgColor-default);

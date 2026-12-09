@@ -63,7 +63,7 @@ skill directory:
 - **Arctic Blue (`primary`)**: Primary CTAs (`btn-primary`), active nav, focus rings.
 - **Ice Cyan (`accent`)**: Telemetry, live counters, version pills (`badge badge-soft badge-accent`), CLI refs — never primary page CTAs.
 - **Obsidian Terminal (`neutral`)**: `mockup-code bg-neutral text-neutral-content` stays dark-anchored (`#070A0E`) across both Light and Dark themes.
-- **True Primer Surface Elevation**: Page canvas & table/box headers use `bg-base-200` (`#F6F8FA` light / `#0B0F14` dark); cards, tables, and modals lift to `bg-base-100` (`#FFFFFF` light / `#131920` dark) with `1px` `border-base-300` hairlines (`card card-border bg-base-100 border-base-300`, flat `--depth: 0`); reserve shadows for modals/dropdowns.
+- **3-Surface Primer Elevation**: Page canvas & recessed wells use `bg-base-200` (`#F6F8FA` light / `#0B0F14` dark); cards, table bodies, and modals lift to `bg-base-100` (`#FFFFFF` light / `#131920` dark) with `1px` `border-base-300` hairlines (`card card-border bg-base-100 border-base-300`, flat `--depth: 0`); table `<thead>`/`<tfoot>` and card/modal sub-bars use the 3rd surface token `--sg-surface-header` / `--sg-surface-subtle` (`#FAFBFD` light / `#1C242E` dark / `#FFFFFF` light-hc / `#131920` dark-hc) automatically on `.table thead` and via `.sg-table-bar` / `.sg-box-bar` — **never** put `bg-base-200` on `<thead>` or table footers. Reserve shadows for modals/dropdowns.
 - **Icons**: **Lucide Icons** only (`stroke-width="1.5"`, `16px`/`20px`/`24px`).
 - **Typography**: `.sg-heading` (`Arboria` / `Plus Jakarta Sans`) on `h1`–`h3`; `Inter` on body/UI; `font-mono tabular-nums` (`JetBrains Mono`) on IPs, CIDRs, timestamps, metrics, and code.
 

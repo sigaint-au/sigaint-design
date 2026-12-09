@@ -379,7 +379,7 @@ a:hover {
   justify-content: space-between;
   gap: var(--base-size-12);
   padding: var(--base-size-12) var(--sigaint-density-pad-card);
-  background-color: var(--bgColor-muted);
+  background-color: var(--sigaint-surface-header);
   border-bottom: var(--borderWidth-thin) solid var(--borderColor-default);
 }
 .sg-box-body {
@@ -501,7 +501,7 @@ a:hover {
   letter-spacing: var(--text-kicker-letterSpacing);
   text-transform: uppercase;
   color: var(--fgColor-muted);
-  background-color: var(--bgColor-muted);
+  background-color: var(--sigaint-surface-header);
   border-bottom: var(--borderWidth-thin) solid var(--borderColor-default);
 }
 .sg-table td {
@@ -550,6 +550,7 @@ const tailwindCss = `${BANNER}/* Import sigaint-primer.css before this file (or 
   --color-surface: var(--bgColor-muted);
   --color-inset: var(--bgColor-inset);
   --color-elevated: var(--bgColor-emphasis-subtle);
+  --color-surface-header: var(--sigaint-surface-header);
   --color-terminal: var(--sigaint-surface-terminal);
 
   --color-ink: var(--fgColor-default);
@@ -600,14 +601,16 @@ const tailwindCss = `${BANNER}/* Import sigaint-primer.css before this file (or 
 fs.writeFileSync(path.join(DIST_CSS, 'sigaint-tailwind.css'), tailwindCss, 'utf8');
 
 // 6. Write DaisyUI v5 Themes — BOTH Package Build (@plugin) & CDN/Static Selector Versions
-// True Primer Surface Elevation across BOTH Light and Dark modes:
-//   - base-200 = Page canvas & subtle table/box headers (#F6F8FA light / #0B0F14 dark)
-//   - base-100 = Elevated cards, tables, modals & primary surfaces (#FFFFFF light / #131920 dark)
-//   - base-300 = Crisp 1px Primer hairline borders (#D0D9E2 light / #27313E dark)
+// True Primer 3-Surface Elevation across BOTH Light and Dark modes:
+//   - base-200            = Page canvas & recessed wells (#F6F8FA light / #0B0F14 dark / #F2F5F8 light-hc / #030508 dark-hc)
+//   - base-100            = Elevated cards, tables, modals & primary surfaces (#FFFFFF light / #131920 dark / #FFFFFF light-hc / #0C1117 dark-hc)
+//   - --sg-surface-header = 3rd surface step for table <thead>/<tfoot> & card sub-bars (#FAFBFD light / #1C242E dark / #FFFFFF light-hc / #131920 dark-hc)
+//   - base-300            = Crisp 1px Primer hairline borders (#D0D9E2 light / #27313E dark / #526071 light-hc / #5B6D82 dark-hc)
 function buildDaisyVars(t, { isDark, isHc }) {
   const base100 = isDark ? t['bgColor.muted'] : t['bgColor.default'];
   const base200 = isDark ? t['bgColor.default'] : t['bgColor.muted'];
   const base300 = t['borderColor.default'];
+  const surfaceHeader = t['sigaint.surface-header'];
   const baseContent = t['fgColor.default'];
   const primary = t['button.primary-bgColor-rest'];
   const primaryContent = '#FFFFFF';
@@ -631,6 +634,8 @@ function buildDaisyVars(t, { isDark, isHc }) {
   --color-base-200: ${base200};
   --color-base-300: ${base300};
   --root-bg: var(--color-base-200);
+  --sg-surface-header: ${surfaceHeader};
+  --sg-surface-subtle: var(--sg-surface-header);
   --color-base-content: ${baseContent};
   --color-primary: ${primary};
   --color-primary-content: ${primaryContent};
@@ -674,10 +679,44 @@ const daisyCalibrationCss = `/* 0. Viewport default canvas synced to DaisyUI --r
   --root-bg: var(--color-base-200);
 }
 
-/* 1. Authentic GitHub Primer NavList active item:
- *    Calm neutral row fill (~8% base-content) + detached 4px x 24px Arctic Blue vertical pill
+/* 0B. 3rd Surface Token (--sg-surface-header / --sg-surface-subtle) for table headers, footers & card sub-bars */
+:root,
+[data-theme="sigaint-light"],
+:root:has(input.theme-controller[value="sigaint-light"]:checked) {
+  --sg-surface-header: ${themesResolved['light']['sigaint.surface-header']};
+  --sg-surface-subtle: var(--sg-surface-header);
+}
+[data-theme="sigaint-light-hc"],
+:root:has(input.theme-controller[value="sigaint-light-hc"]:checked) {
+  --sg-surface-header: ${themesResolved['light-high-contrast']['sigaint.surface-header']};
+  --sg-surface-subtle: var(--sg-surface-header);
+}
+[data-theme="sigaint-dark"],
+:root:has(input.theme-controller[value="sigaint-dark"]:checked) {
+  --sg-surface-header: ${themesResolved['dark']['sigaint.surface-header']};
+  --sg-surface-subtle: var(--sg-surface-header);
+}
+[data-theme="sigaint-dark-hc"],
+:root:has(input.theme-controller[value="sigaint-dark-hc"]:checked) {
+  --sg-surface-header: ${themesResolved['dark-high-contrast']['sigaint.surface-header']};
+  --sg-surface-subtle: var(--sg-surface-header);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --sg-surface-header: ${themesResolved['dark']['sigaint.surface-header']};
+    --sg-surface-subtle: var(--sg-surface-header);
+  }
+}
+
+/* 1. Authentic GitHub Primer NavList active & mousedown (:active) states:
+ *    Override DaisyUI's --menu-active-bg/fg (prevents pitch-black #070A0E flash on :active mousedown)
+ *    + calm neutral row fill (~8% base-content) + detached 4px x 24px Arctic Blue vertical pill
  *    at left: -8px on parent <li>::before (zero curved corners; never collides with .tooltip on <a>)
  */
+.menu {
+  --menu-active-bg: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+  --menu-active-fg: var(--color-base-content);
+}
 .menu :where(li) {
   position: relative;
 }
@@ -694,8 +733,8 @@ const daisyCalibrationCss = `/* 0. Viewport default canvas synced to DaisyUI --r
   pointer-events: none;
 }
 .menu :where(li > a, li > button, li > details > summary):is(.menu-active, [aria-current="page"]) {
-  background-color: color-mix(in oklab, var(--color-base-content) 8%, transparent);
-  color: var(--color-base-content);
+  background-color: var(--menu-active-bg);
+  color: var(--menu-active-fg);
   font-weight: 600;
 }
 .menu :where(li > a, li > button, li > details > summary):is(.menu-active, [aria-current="page"]) svg {
@@ -751,6 +790,33 @@ const daisyCalibrationCss = `/* 0. Viewport default canvas synced to DaisyUI --r
 :is(.input, .select, .textarea):not(.input-error, .select-error, .textarea-error, .input-success, .select-success, .textarea-success):is(:focus, :focus-within) {
   border-color: var(--color-primary);
   outline-color: var(--color-primary);
+}
+
+/* 6B. Table headers, footers & card sub-bars — 3rd Surface Step (--sg-surface-header) */
+.table :where(thead),
+.table.table-pin-rows :where(thead tr) {
+  background-color: var(--sg-surface-header);
+  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+  border-bottom: 1px solid var(--color-base-300);
+}
+[data-theme="sigaint-light-hc"] .table :where(thead),
+[data-theme="sigaint-dark-hc"] .table :where(thead),
+:root:has(input.theme-controller[value="sigaint-light-hc"]:checked) .table :where(thead),
+:root:has(input.theme-controller[value="sigaint-dark-hc"]:checked) .table :where(thead) {
+  color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+}
+.table :where(thead th) {
+  background-color: transparent;
+  font-weight: 600;
+  border-bottom-color: var(--color-base-300);
+}
+.table :where(tfoot) {
+  background-color: var(--sg-surface-header);
+  border-top: 1px solid var(--color-base-300);
+}
+.sg-table-bar,
+.sg-box-bar {
+  background-color: var(--sg-surface-header);
 }
 
 /* 7. Sigaint Primer Engineering Helpers (.sg-*) — Default Light (matches default: true), Dark via theme or prefers-color-scheme */
@@ -907,6 +973,9 @@ const printCss = `${BANNER}/* Sigaint Print & PDF Proposal Stylesheet
     --fgColor-link: #054EA8 !important;
     --borderColor-default: #9AA8B8 !important;
     --borderColor-muted: #CBD4DF !important;
+    --sigaint-surface-header: #FFFFFF !important;
+    --sg-surface-header: #FFFFFF !important;
+    --sg-surface-subtle: #FFFFFF !important;
     --sigaint-surface-terminal: #F6F8FA !important;
     --sigaint-fgColor-terminal: #05080D !important;
     --sigaint-borderColor-terminal: #9AA8B8 !important;

@@ -85,6 +85,7 @@
   --sigaint-bgColor-signal-muted: rgba(34, 211, 238, 0.14);
   --sigaint-bgColor-signal-emphasis: #0891B2;
   --sigaint-borderColor-signal-muted: rgba(34, 211, 238, 0.34);
+  --sigaint-surface-header: #1C242E;
   --sigaint-surface-terminal: #070A0E;
   --sigaint-fgColor-terminal: #E6EDF3;
   --sigaint-borderColor-terminal: #27313E;
@@ -174,6 +175,7 @@
     --sigaint-bgColor-signal-muted: rgba(34, 211, 238, 0.14);
     --sigaint-bgColor-signal-emphasis: #0891B2;
     --sigaint-borderColor-signal-muted: rgba(34, 211, 238, 0.34);
+    --sigaint-surface-header: #1C242E;
     --sigaint-surface-terminal: #070A0E;
     --sigaint-fgColor-terminal: #E6EDF3;
     --sigaint-borderColor-terminal: #27313E;

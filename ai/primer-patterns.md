@@ -13,7 +13,7 @@ Mandatory behavioral & structural rules for AI agents building Sigaint UIs with 
 | **12-Col Bento** | Executive / operational overview (3–8 asymmetric tiles) | `grid grid-cols-1 lg:grid-cols-12 gap-4` with 1 dominant tile (`lg:col-span-7` + `.sg-accent-top`) + supporting `card-border` tiles |
 
 - **Strict `PageHeader` Rule**: Exactly **1** `PageHeader` per view. **NEVER** place a `PageHeader` inside a modal, drawer, or card.
-- **Surface Nesting Invariant**: Sigaint uses 2 calibrated surfaces (`bg-base-200` canvas/headers/recessed wells and `bg-base-100` elevated cards/tables/modals). **NEVER** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`). Inside `bg-base-100` cards/modals, keep inputs `bg-base-100 border-base-300`, and put recessed preview/detail wells and modal footer bars on `bg-base-200`.
+- **Surface Nesting Invariant**: Sigaint uses 3 calibrated surfaces: `bg-base-200` (page canvas & recessed detail wells), `bg-base-100` (elevated cards, table bodies, modals, and inputs), and `--sg-surface-header` / `--sg-surface-subtle` (automatic on `.table thead`/`tfoot` and via `.sg-table-bar` / `.sg-box-bar` for table footers, card sub-bars, and modal/drawer footers — `#1C242E` dark, `#131920` dark-hc, `#FAFBFD` light, `#FFFFFF` light-hc). **NEVER** put `bg-base-200` on `<thead>` or table footers, and **NEVER** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** container (`rounded-box border border-base-300 bg-base-100 overflow-hidden`).
 
 ---
 

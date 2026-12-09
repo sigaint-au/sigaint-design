@@ -28,6 +28,9 @@
     --fgColor-link: #054EA8 !important;
     --borderColor-default: #9AA8B8 !important;
     --borderColor-muted: #CBD4DF !important;
+    --sigaint-surface-header: #FFFFFF !important;
+    --sg-surface-header: #FFFFFF !important;
+    --sg-surface-subtle: #FFFFFF !important;
     --sigaint-surface-terminal: #F6F8FA !important;
     --sigaint-fgColor-terminal: #05080D !important;
     --sigaint-borderColor-terminal: #9AA8B8 !important;

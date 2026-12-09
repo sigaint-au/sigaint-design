@@ -2,16 +2,19 @@
 
 Primary component framework: **DaisyUI v5** (Tailwind CSS v4) styled with **GitHub Primer's** visual discipline (`--border: 1px`, `--depth: 0`, `--noise: 0`). Low-level Primer CSS variables (`dist/css/sigaint-primer.css`) are also listed for custom CSS / non-Tailwind surfaces.
 
-## 1. Surfaces & Elevation (True Primer Layering in Light & Dark)
+## 1. Surfaces & Elevation (3-Surface Primer Layering in Light & Dark)
 
-| UI Intent | DaisyUI v5 Utility (Primary) | DaisyUI CSS Variable | Primer CSS Variable | `sigaint-light` | `sigaint-dark` (Obsidian) |
+| UI Intent | DaisyUI v5 Utility / Helper | CSS Variable | Primer CSS Variable | `sigaint-light` / `-hc` | `sigaint-dark` / `-hc` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Page Canvas / Box & Table Headers | `bg-base-200` | `--color-base-200` | `--bgColor-muted` *(Light)* / `--bgColor-default` *(Dark)* | `#F6F8FA` | `#0B0F14` |
-| Cards / Modals / Tables / Primary Surfaces | `bg-base-100` | `--color-base-100` | `--bgColor-default` *(Light)* / `--bgColor-muted` *(Dark)* | `#FFFFFF` | `#131920` |
-| 1px Hairline Border / Dividers | `border-base-300` | `--color-base-300` | `--borderColor-default` | `#D0D9E2` | `#27313E` |
-| Terminal / Code Block *(always dark)* | `bg-neutral text-neutral-content` | `--color-neutral` | `--sigaint-surface-terminal` | `#070A0E` | `#070A0E` |
-| Primary Ink | `text-base-content` | `--color-base-content` | `--fgColor-default` | `#0D131A` | `#E6EDF3` |
-| Muted / Metadata Ink | `text-base-content/70` | — | `--fgColor-muted` | `#526071` | `#8B9BB0` |
+| Page Canvas & Recessed Wells | `bg-base-200` | `--color-base-200` | `--bgColor-muted` *(Light)* / `--bgColor-default` *(Dark)* | `#F6F8FA` / `#F2F5F8` | `#0B0F14` / `#030508` |
+| Elevated Cards / Modals / Table Bodies | `bg-base-100` | `--color-base-100` | `--bgColor-default` *(Light)* / `--bgColor-muted` *(Dark)* | `#FFFFFF` / `#FFFFFF` | `#131920` / `#0C1117` |
+| Table `<thead>` / `<tfoot>` & Card Sub-Bars | `.sg-table-bar`, `.sg-box-bar` *(automatic on `.table thead`/`tfoot`)* | `--sg-surface-header` *(alias `--sg-surface-subtle`)* | `--sigaint-surface-header` | `#FAFBFD` / `#FFFFFF` | `#1C242E` / `#131920` |
+| 1px Hairline Border / Dividers | `border-base-300` | `--color-base-300` | `--borderColor-default` | `#D0D9E2` / `#526071` | `#27313E` / `#5B6D82` |
+| Terminal / Code Block *(always dark)* | `bg-neutral text-neutral-content` | `--color-neutral` | `--sigaint-surface-terminal` | `#070A0E` / `#070A0E` | `#070A0E` / `#000000` |
+| Primary Ink | `text-base-content` | `--color-base-content` | `--fgColor-default` | `#0D131A` / `#05080D` | `#E6EDF3` / `#FFFFFF` |
+| Muted / Metadata Ink | `text-base-content/70` | — | `--fgColor-muted` | `#526071` / `#364252` | `#8B9BB0` / `#B8C5D6` |
+
+> **Never put `bg-base-200` on `<thead>`, table footers, or card sub-bars.** In dark mode `bg-base-200` drops back to the `#0B0F14` canvas; in light mode it merges with `#F6F8FA`. Let calibrated `.table thead` / `.table tfoot` and `.sg-table-bar` / `.sg-box-bar` apply `--sg-surface-header` automatically.
 
 ## 2. Brand Accents & Semantic Statuses
 

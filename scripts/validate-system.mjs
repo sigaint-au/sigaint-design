@@ -103,8 +103,10 @@ for (const suite of contrastSuites) {
   const pairs = [
     ['fgColor.default on bgColor.default', t['fgColor.default'], t['bgColor.default'], suite.minDefault],
     ['fgColor.default on bgColor.muted', t['fgColor.default'], t['bgColor.muted'], suite.minDefault],
+    ['fgColor.default on sigaint.surface-header', t['fgColor.default'], t['sigaint.surface-header'], suite.minDefault],
     ['fgColor.muted on bgColor.default', t['fgColor.muted'], t['bgColor.default'], suite.minMuted],
     ['fgColor.muted on bgColor.muted', t['fgColor.muted'], t['bgColor.muted'], suite.minMuted],
+    ['fgColor.muted on sigaint.surface-header', t['fgColor.muted'], t['sigaint.surface-header'], suite.minMuted],
     ['fgColor.accent on bgColor.default', t['fgColor.accent'], t['bgColor.default'], suite.minAccent],
     ['sigaint.fgColor-signal on bgColor.default', t['sigaint.fgColor-signal'], t['bgColor.default'], suite.minAccent],
     ['fgColor.success on bgColor.default', t['fgColor.success'], t['bgColor.default'], suite.minAccent],
@@ -268,6 +270,34 @@ if (recipesMd.includes('✕') || showcaseHtml.includes('✕')) {
   fail('Raw Unicode close glyph (✕) found in component-recipes.md or showcase/index.html; use Lucide x <svg>');
 } else {
   pass('Zero raw Unicode close glyphs in component-recipes.md and showcase/index.html (Lucide x SVG enforced)');
+}
+
+const componentsCssFile = fs.readFileSync(path.join(ROOT, 'dist', 'css', 'sigaint-daisyui-components.css'), 'utf8');
+if (
+  componentsCssFile.includes('--sg-surface-header') &&
+  componentsCssFile.includes('--sg-surface-subtle') &&
+  componentsCssFile.includes('.sg-table-bar') &&
+  componentsCssFile.includes('.sg-box-bar') &&
+  componentsCssFile.includes('.table :where(thead)')
+) {
+  pass('3rd surface token (--sg-surface-header / --sg-surface-subtle), .table thead, and .sg-table-bar / .sg-box-bar calibrated');
+} else {
+  fail('Missing --sg-surface-header, .table thead, or .sg-table-bar / .sg-box-bar calibration in sigaint-daisyui-components.css');
+}
+
+if (
+  componentsCssFile.includes('--menu-active-bg:') &&
+  componentsCssFile.includes('--menu-active-fg:')
+) {
+  pass('.menu { --menu-active-bg; --menu-active-fg; } :active mousedown fix present in sigaint-daisyui-components.css');
+} else {
+  fail('Missing .menu --menu-active-bg / --menu-active-fg :active mousedown fix in sigaint-daisyui-components.css');
+}
+
+if (/<thead[^>]*bg-base-200/.test(recipesMd) || /<thead[^>]*bg-base-200/.test(showcaseHtml)) {
+  fail('bg-base-200 found on <thead> in component-recipes.md or showcase/index.html; rely on calibrated --sg-surface-header');
+} else {
+  pass('Zero bg-base-200 overrides on <thead> in component-recipes.md and showcase/index.html');
 }
 
 // ---------------------------------------------------------------------------

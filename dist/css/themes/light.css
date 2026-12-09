@@ -88,6 +88,7 @@
   --sigaint-bgColor-signal-muted: #ECFEFF;
   --sigaint-bgColor-signal-emphasis: #0E7490;
   --sigaint-borderColor-signal-muted: rgba(14, 116, 144, 0.30);
+  --sigaint-surface-header: #FAFBFD;
   --sigaint-surface-terminal: #070A0E;
   --sigaint-fgColor-terminal: #E6EDF3;
   --sigaint-borderColor-terminal: #27313E;

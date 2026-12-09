@@ -29,7 +29,7 @@ Used strictly for top-level overview screens with **3 to 8 cards of distinct vis
 ### D. `PageHeader` & Surface Nesting Rules (Strict Primer Compliance)
 - **Exactly ONE `PageHeader` per main page view.**
 - **NEVER place a `PageHeader` inside a modal, drawer, popover, or card.**
-- **Surface Nesting Invariant**: Sigaint uses two calibrated surface layers (`bg-base-200` canvas, table `<thead>`, recessed detail wells, and modal footer bars; `bg-base-100` elevated cards, tables, modals, and inputs). **Never** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** (`rounded-box border border-base-300 bg-base-100 overflow-hidden`).
+- **Surface Nesting Invariant**: Sigaint uses three calibrated surface layers: `bg-base-200` (page canvas and recessed detail wells), `bg-base-100` (elevated cards, table bodies, modals, and inputs), and `--sg-surface-header` / `--sg-surface-subtle` (automatic on `.table thead`/`tfoot` and via `.sg-table-bar` / `.sg-box-bar` for card headers, table footers, and modal/drawer footers — `#1C242E` dark, `#131920` dark-hc, `#FAFBFD` light, `#FFFFFF` light-hc). **Never** put `bg-base-200` on `<thead>` or table footers, and **never** nest a bordered `bg-base-100` table inside a padded card—use a single flush **Titled Table Card (Primer Box)** (`rounded-box border border-base-300 bg-base-100 overflow-hidden`).
 - **Anatomy**:
   1. **Context Bar (Top Leading)**: `breadcrumbs` on desktop; collapses to a single `← Parent` link on mobile (`< sm`).
   2. **Title Row**: Leading `h1` (`sg-heading text-2xl font-bold`) + optional inline status badge (`badge-soft`); Trailing actions aligned right (`flex items-center gap-2`).
@@ -73,7 +73,7 @@ Used strictly for top-level overview screens with **3 to 8 cards of distinct vis
 | **Page-Level CTAs** | Top-trailing (right) inside `PageHeader` | `btn btn-sm` + `btn btn-primary btn-sm` | **Max 1 `btn-primary`**; put primary rightmost |
 | **Local Section Nav** | Bottom edge of `PageHeader` | `tabs tabs-border` | Flush with header bottom border; never double-stack tab rows |
 | **Search & Filters** | Immediately above the table or list | `flex flex-wrap justify-between gap-2` | Search + filters left; sort/export/bulk actions right |
-| **Bulk Row Actions** | Replaces or overlays table header bar when rows selected | `bg-base-200 border-b border-base-300` | Show exact count (`3 nodes selected`) + actions |
+| **Bulk Row Actions** | Replaces or overlays table header bar when rows selected | `sg-table-bar border-b border-base-300` | Show exact count (`3 nodes selected`) + actions |
 | **Field Validation** | Directly below the invalid input | `text-xs text-error flex items-center gap-1` | Never rely solely on border color or native browser popups |
 | **Modal Dialog** | Viewport centered (`modal`) | `<dialog class="modal">` + `modal-box` | Use for destructive confirmations & blocking short forms only |
 | **Side Drawer** | Right edge (`drawer-end`) or left nav (`drawer`) | DaisyUI `drawer` | Use for non-blocking detail inspection (logs, YAML diffs) |

@@ -4,7 +4,7 @@
     "version": "3.0.0",
     "architecture": "GitHub Primer Functional Tokens",
     "palette": "Arctic Blue & Obsidian",
-    "generatedAt": "2026-12-09T03:13:44.477Z"
+    "generatedAt": "2026-12-09T03:44:47.893Z"
   },
   "base": {
     "base.color.white": "#FFFFFF",
@@ -256,6 +256,7 @@
       "sigaint.bgColor-signal-muted": "#ECFEFF",
       "sigaint.bgColor-signal-emphasis": "#0E7490",
       "sigaint.borderColor-signal-muted": "rgba(14, 116, 144, 0.30)",
+      "sigaint.surface-header": "#FAFBFD",
       "sigaint.surface-terminal": "#070A0E",
       "sigaint.fgColor-terminal": "#E6EDF3",
       "sigaint.borderColor-terminal": "#27313E",
@@ -341,6 +342,7 @@
       "sigaint.bgColor-signal-muted": "#CFFAFE",
       "sigaint.bgColor-signal-emphasis": "#155E75",
       "sigaint.borderColor-signal-muted": "#155E75",
+      "sigaint.surface-header": "#FFFFFF",
       "sigaint.surface-terminal": "#030508",
       "sigaint.fgColor-terminal": "#FFFFFF",
       "sigaint.borderColor-terminal": "#526071",
@@ -426,6 +428,7 @@
       "sigaint.bgColor-signal-muted": "rgba(34, 211, 238, 0.14)",
       "sigaint.bgColor-signal-emphasis": "#0891B2",
       "sigaint.borderColor-signal-muted": "rgba(34, 211, 238, 0.34)",
+      "sigaint.surface-header": "#1C242E",
       "sigaint.surface-terminal": "#070A0E",
       "sigaint.fgColor-terminal": "#E6EDF3",
       "sigaint.borderColor-terminal": "#27313E",
@@ -511,6 +514,7 @@
       "sigaint.bgColor-signal-muted": "rgba(103, 232, 249, 0.18)",
       "sigaint.bgColor-signal-emphasis": "#0891B2",
       "sigaint.borderColor-signal-muted": "#67E8F9",
+      "sigaint.surface-header": "#131920",
       "sigaint.surface-terminal": "#000000",
       "sigaint.fgColor-terminal": "#FFFFFF",
       "sigaint.borderColor-terminal": "#5B6D82",

@@ -675,7 +675,7 @@
 
         <!-- Managed Services Fleet — Titled Table Card (Primer Box) -->
         <section class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
+          <div class="sg-box-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
             <div class="flex items-center gap-2">
               <h3 class="sg-heading text-sm font-bold">Managed fleet nodes (Primer Box)</h3>
               <span class="badge badge-ghost badge-sm font-mono tabular-nums">4</span>
@@ -687,7 +687,7 @@
           </div>
           <div class="overflow-x-auto">
           <table class="table table-sm" data-density-table>
-            <thead class="bg-base-200 text-xs text-base-content/70">
+            <thead class="text-xs">
               <tr>
                 <th>Managed host</th>
                 <th>Service role</th>
@@ -732,6 +732,13 @@
               </tr>
             </tbody>
           </table>
+          </div>
+          <div class="sg-table-bar flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-base-300 text-xs">
+            <span class="font-mono tabular-nums text-base-content/70">Showing 1–4 of 4 nodes</span>
+            <div class="join">
+              <button type="button" class="btn btn-xs join-item" disabled>Previous</button>
+              <button type="button" class="btn btn-xs join-item" disabled>Next</button>
+            </div>
           </div>
         </section>
 
@@ -798,7 +805,7 @@
 
         <!-- Primer PageHeader + Toolbar Preview -->
         <div class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
-          <div class="border-b border-base-300 bg-base-200/40 px-5 pt-4 space-y-3">
+          <div class="sg-box-bar border-b border-base-300 px-5 pt-4 space-y-3">
             <div class="breadcrumbs text-xs p-0">
               <ul>
                 <li><a href="#primer-patterns">Sigaint</a></li>
