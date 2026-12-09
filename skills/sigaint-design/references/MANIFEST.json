@@ -1,0 +1,388 @@
+{
+  "$meta": {
+    "name": "Sigaint Brand Asset Manifest",
+    "version": "3.0.0",
+    "palette": "Arctic Blue & Obsidian",
+    "clearspaceRule": "1x = inner iris ring diameter (28.9 units on 120x76 mark viewBox)",
+    "minimumDigitalWidthsPx": {
+      "favicon": 16,
+      "standaloneMark": 24,
+      "horizontalLockup": 96,
+      "stackedLockup": 80
+    }
+  },
+  "logos": {
+    "marks": [
+      {
+        "id": "mark-adaptive",
+        "path": "assets/logos/svg/sigaint-mark.svg",
+        "format": "svg",
+        "theme": "currentColor",
+        "usage": "Inline SVG in CSS/React/HTML UI inheriting --fgColor-default",
+        "approvedFor": [
+          "navbar",
+          "inline-ui",
+          "docs"
+        ]
+      },
+      {
+        "id": "mark-dark",
+        "path": "assets/logos/svg/sigaint-mark-dark.svg",
+        "png": "assets/logos/png/sigaint-mark-dark-480.png",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Monochrome white S-Eye mark for Obsidian dark surfaces",
+        "approvedFor": [
+          "navbar",
+          "console",
+          "footer"
+        ]
+      },
+      {
+        "id": "mark-light",
+        "path": "assets/logos/svg/sigaint-mark-light.svg",
+        "png": "assets/logos/png/sigaint-mark-light-480.png",
+        "format": "svg",
+        "theme": "light",
+        "usage": "Monochrome dark ink S-Eye mark for light surfaces and print",
+        "approvedFor": [
+          "navbar",
+          "docs",
+          "print"
+        ]
+      },
+      {
+        "id": "mark-accent-dark",
+        "path": "assets/logos/svg/sigaint-mark-accent-dark.svg",
+        "png": "assets/logos/png/sigaint-mark-accent-dark-480.png",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Dual-tone white S-arms + Arctic Blue iris for hero banners, splash screens, social avatars",
+        "approvedFor": [
+          "hero",
+          "splash",
+          "social-avatar"
+        ],
+        "avoid": [
+          "dense-navbar",
+          "print"
+        ]
+      },
+      {
+        "id": "mark-accent-light",
+        "path": "assets/logos/svg/sigaint-mark-accent-light.svg",
+        "format": "svg",
+        "theme": "light",
+        "usage": "Dual-tone dark ink S-arms + Arctic Blue iris for light hero/marketing visuals",
+        "approvedFor": [
+          "hero",
+          "splash"
+        ],
+        "avoid": [
+          "dense-navbar",
+          "print"
+        ]
+      },
+      {
+        "id": "mark-signal-dark",
+        "path": "assets/logos/svg/sigaint-mark-signal-dark.svg",
+        "png": "assets/logos/png/sigaint-mark-signal-dark-480.png",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Dual-tone white S-arms + Ice Cyan iris for telemetry & security hero contexts",
+        "approvedFor": [
+          "hero",
+          "telemetry-splash"
+        ]
+      }
+    ],
+    "horizontal": [
+      {
+        "id": "horizontal-adaptive",
+        "path": "assets/logos/svg/sigaint-horizontal.svg",
+        "format": "svg",
+        "theme": "currentColor",
+        "minWidthPx": 96,
+        "usage": "Primary inline SVG horizontal lockup inheriting text color"
+      },
+      {
+        "id": "horizontal-dark",
+        "path": "assets/logos/svg/sigaint-horizontal-dark.svg",
+        "png": "assets/logos/png/sigaint-horizontal-dark-800.png",
+        "format": "svg",
+        "theme": "dark",
+        "minWidthPx": 96,
+        "usage": "Primary monochrome horizontal lockup for dark headers and apps"
+      },
+      {
+        "id": "horizontal-light",
+        "path": "assets/logos/svg/sigaint-horizontal-light.svg",
+        "png": "assets/logos/png/sigaint-horizontal-light-800.png",
+        "format": "svg",
+        "theme": "light",
+        "minWidthPx": 96,
+        "usage": "Primary monochrome horizontal lockup for light headers, docs, and proposals"
+      },
+      {
+        "id": "horizontal-accent-dark",
+        "path": "assets/logos/svg/sigaint-horizontal-accent-dark.svg",
+        "png": "assets/logos/png/sigaint-horizontal-accent-dark-800.png",
+        "format": "svg",
+        "theme": "dark",
+        "minWidthPx": 140,
+        "usage": "Approved Accent-Iris horizontal lockup for hero sections and covers"
+      },
+      {
+        "id": "horizontal-accent-light",
+        "path": "assets/logos/svg/sigaint-horizontal-accent-light.svg",
+        "png": "assets/logos/png/sigaint-horizontal-accent-light-800.png",
+        "format": "svg",
+        "theme": "light",
+        "minWidthPx": 140,
+        "usage": "Approved Accent-Iris horizontal lockup for light hero banners"
+      }
+    ],
+    "stacked": [
+      {
+        "id": "stacked-adaptive",
+        "path": "assets/logos/svg/sigaint-stacked.svg",
+        "format": "svg",
+        "theme": "currentColor",
+        "minWidthPx": 80,
+        "usage": "Vertical stacked lockup for square cards, splash screens, and print covers"
+      },
+      {
+        "id": "stacked-dark",
+        "path": "assets/logos/svg/sigaint-stacked-dark.svg",
+        "png": "assets/logos/png/sigaint-stacked-dark-480.png",
+        "format": "svg",
+        "theme": "dark",
+        "minWidthPx": 80,
+        "usage": "Stacked white lockup for dark square placements"
+      },
+      {
+        "id": "stacked-light",
+        "path": "assets/logos/svg/sigaint-stacked-light.svg",
+        "png": "assets/logos/png/sigaint-stacked-light-480.png",
+        "format": "svg",
+        "theme": "light",
+        "minWidthPx": 80,
+        "usage": "Stacked dark ink lockup for light square placements"
+      }
+    ],
+    "faviconsAndAppIcons": [
+      {
+        "id": "favicon-svg",
+        "path": "assets/logos/svg/sigaint-favicon.svg",
+        "format": "svg",
+        "usage": "Primary adaptive SVG favicon with micro-tuned stroke geometry"
+      },
+      {
+        "id": "favicon-16",
+        "path": "assets/logos/png/favicon-16.png",
+        "format": "png",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "id": "favicon-32",
+        "path": "assets/logos/png/favicon-32.png",
+        "format": "png",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "id": "apple-touch-180",
+        "path": "assets/logos/png/apple-touch-icon-180.png",
+        "format": "png",
+        "width": 180,
+        "height": 180
+      },
+      {
+        "id": "pwa-192",
+        "path": "assets/logos/png/icon-192.png",
+        "format": "png",
+        "width": 192,
+        "height": 192
+      },
+      {
+        "id": "pwa-512",
+        "path": "assets/logos/png/icon-512.png",
+        "format": "png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "id": "app-icon-obsidian",
+        "path": "assets/logos/svg/sigaint-app-icon-obsidian.svg",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Flagship rounded app icon with Arctic Blue iris & top accent bar"
+      },
+      {
+        "id": "app-icon-dark",
+        "path": "assets/logos/svg/sigaint-app-icon-dark.svg",
+        "png": "assets/logos/png/app-icon-dark-512.png",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Monochrome dark app icon"
+      },
+      {
+        "id": "app-icon-light",
+        "path": "assets/logos/svg/sigaint-app-icon-light.svg",
+        "png": "assets/logos/png/app-icon-light-512.png",
+        "format": "svg",
+        "theme": "light",
+        "usage": "Monochrome light app icon"
+      }
+    ],
+    "subbrands": [
+      {
+        "id": "subbrand-sarissa-dark",
+        "path": "assets/logos/svg/sigaint-subbrand-sarissa-dark.svg",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Reference sub-brand lockup ([Mark] | Product + version pill)"
+      },
+      {
+        "id": "subbrand-sarissa-light",
+        "path": "assets/logos/svg/sigaint-subbrand-sarissa-light.svg",
+        "format": "svg",
+        "theme": "light",
+        "usage": "Light reference sub-brand lockup"
+      },
+      {
+        "id": "subbrand-template",
+        "path": "assets/logos/svg/sigaint-subbrand-template.svg",
+        "format": "svg",
+        "theme": "dark",
+        "usage": "Template SVG for creating new Sigaint product sub-brand lockups"
+      }
+    ]
+  },
+  "patterns": [
+    {
+      "id": "pattern-grid-dark",
+      "path": "assets/patterns/svg/sigaint-pattern-grid-dark.svg",
+      "png": "assets/patterns/png/sigaint-pattern-grid-dark.png",
+      "tilePx": [
+        96,
+        96
+      ],
+      "theme": "dark",
+      "recommendedOpacity": "pre-calibrated inside SVG (logo-free architectural grid)",
+      "usage": "Dark hero banners, empty states, perimeter block pages",
+      "avoid": [
+        "data-tables",
+        "logs",
+        "body-copy"
+      ]
+    },
+    {
+      "id": "pattern-grid-light",
+      "path": "assets/patterns/svg/sigaint-pattern-grid-light.svg",
+      "png": "assets/patterns/png/sigaint-pattern-grid-light.png",
+      "tilePx": [
+        96,
+        96
+      ],
+      "theme": "light",
+      "usage": "Light hero headers, consulting cards, and empty states",
+      "avoid": [
+        "data-tables",
+        "body-copy"
+      ]
+    },
+    {
+      "id": "pattern-blueprint-dark",
+      "path": "assets/patterns/svg/sigaint-pattern-blueprint-dark.svg",
+      "png": "assets/patterns/png/sigaint-pattern-blueprint-dark.png",
+      "tilePx": [
+        128,
+        128
+      ],
+      "theme": "dark",
+      "usage": "Engineering hero sections, architecture docs, technical cards (crosshair calibration grid)"
+    },
+    {
+      "id": "pattern-blueprint-light",
+      "path": "assets/patterns/svg/sigaint-pattern-blueprint-light.svg",
+      "png": "assets/patterns/png/sigaint-pattern-blueprint-light.png",
+      "tilePx": [
+        128,
+        128
+      ],
+      "theme": "light",
+      "usage": "Light engineering documentation headers and consulting diagrams (crosshair calibration grid)"
+    },
+    {
+      "id": "pattern-signal-arcs-dark",
+      "path": "assets/patterns/svg/sigaint-pattern-signal-arcs-dark.svg",
+      "png": "assets/patterns/png/sigaint-pattern-signal-arcs-dark.png",
+      "tilePx": [
+        480,
+        480
+      ],
+      "theme": "dark",
+      "usage": "Focal editorial hero backdrop and security/status banners"
+    },
+    {
+      "id": "pattern-signal-arcs-light",
+      "path": "assets/patterns/svg/sigaint-pattern-signal-arcs-light.svg",
+      "png": "assets/patterns/png/sigaint-pattern-signal-arcs-light.png",
+      "tilePx": [
+        480,
+        480
+      ],
+      "theme": "light",
+      "usage": "Light editorial hero focal backdrop"
+    }
+  ],
+  "socialAndReference": [
+    {
+      "id": "og-dark",
+      "path": "assets/social/sigaint-og-dark.svg",
+      "png": "assets/social/sigaint-og-dark.png",
+      "width": 1200,
+      "height": 630,
+      "theme": "dark",
+      "usage": "Default Open Graph / link preview card (dark flagship)"
+    },
+    {
+      "id": "og-light",
+      "path": "assets/social/sigaint-og-light.svg",
+      "png": "assets/social/sigaint-og-light.png",
+      "width": 1200,
+      "height": 630,
+      "theme": "light",
+      "usage": "Light Open Graph / consulting article share card"
+    },
+    {
+      "id": "github-banner",
+      "path": "assets/social/sigaint-github-banner.svg",
+      "png": "assets/social/sigaint-github-banner.png",
+      "width": 1280,
+      "height": 640,
+      "theme": "dark",
+      "usage": "GitHub organization & repository social preview image"
+    },
+    {
+      "id": "hero-bg-dark",
+      "path": "assets/social/sigaint-hero-bg-dark.svg",
+      "png": "assets/social/sigaint-hero-bg-dark.png",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "usage": "16:9 Obsidian hero & slide-deck cover backdrop"
+    },
+    {
+      "id": "brand-sheet",
+      "path": "assets/social/sigaint-brand-sheet.svg",
+      "png": "assets/social/sigaint-brand-sheet.png",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "usage": "Single-frame brand overview sheet for humans and multimodal AI vision prompts"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+/* ==========================================================================
+ * Sigaint Design System v3.0 — Generated File (DO NOT EDIT DIRECTLY)
+ * Source: tokens/*.tokens.json | Build: npm run build:tokens
+ * Architecture: GitHub Primer Functional Tokens (Arctic Blue & Obsidian)
+ * ========================================================================== */
+
+[data-color-mode="light"][data-light-theme="light_high_contrast"],
+[data-color-mode="auto"][data-light-theme="light_high_contrast"] {
+  color-scheme: light;
+  --bgColor-default: #FFFFFF;
+  --bgColor-muted: #F2F5F8;
+  --bgColor-inset: #E5ECF2;
+  --bgColor-emphasis: #000000;
+  --bgColor-emphasis-subtle: #E5ECF2;
+  --bgColor-disabled: #E5ECF2;
+  --bgColor-transparent: transparent;
+  --bgColor-neutral-muted: rgba(13, 19, 26, 0.10);
+  --bgColor-neutral-emphasis: #364252;
+  --bgColor-accent-muted: #D9ECFF;
+  --bgColor-accent-emphasis: #054EA8;
+  --bgColor-success-muted: #D1FAE5;
+  --bgColor-success-emphasis: #0F5334;
+  --bgColor-attention-muted: #FEF3C7;
+  --bgColor-attention-emphasis: #734200;
+  --bgColor-danger-muted: #FFE4E6;
+  --bgColor-danger-emphasis: #881322;
+  --bgColor-done-muted: #EDE9FE;
+  --bgColor-done-emphasis: #472491;
+  --fgColor-default: #05080D;
+  --fgColor-muted: #364252;
+  --fgColor-onEmphasis: #FFFFFF;
+  --fgColor-disabled: #526071;
+  --fgColor-link: #054EA8;
+  --fgColor-accent: #054EA8;
+  --fgColor-success: #0F5334;
+  --fgColor-attention: #734200;
+  --fgColor-danger: #881322;
+  --fgColor-done: #472491;
+  --borderColor-default: #526071;
+  --borderColor-muted: #6B7E96;
+  --borderColor-emphasis: #05080D;
+  --borderColor-disabled: #B8C5D6;
+  --borderColor-accent-muted: #054EA8;
+  --borderColor-accent-emphasis: #054EA8;
+  --borderColor-success-muted: #0F5334;
+  --borderColor-success-emphasis: #0F5334;
+  --borderColor-attention-muted: #734200;
+  --borderColor-attention-emphasis: #734200;
+  --borderColor-danger-muted: #881322;
+  --borderColor-danger-emphasis: #881322;
+  --borderColor-done-muted: #472491;
+  --borderColor-done-emphasis: #472491;
+  --control-bgColor-rest: #FFFFFF;
+  --control-bgColor-hover: #E5ECF2;
+  --control-bgColor-active: #D0D9E2;
+  --control-bgColor-disabled: #E5ECF2;
+  --control-borderColor-rest: #526071;
+  --control-borderColor-hover: #05080D;
+  --control-borderColor-selected: #054EA8;
+  --control-fgColor-rest: #05080D;
+  --control-fgColor-placeholder: #526071;
+  --button-primary-bgColor-rest: #054EA8;
+  --button-primary-bgColor-hover: #042F66;
+  --button-primary-bgColor-active: #021F44;
+  --button-primary-fgColor-rest: #FFFFFF;
+  --button-primary-borderColor-rest: #042F66;
+  --button-danger-bgColor-rest: #881322;
+  --button-danger-bgColor-hover: #4C0519;
+  --button-danger-fgColor-rest: #FFFFFF;
+  --focus-outlineColor: #054EA8;
+  --overlay-bgColor: #FFFFFF;
+  --overlay-backdrop-bgColor: rgba(5, 8, 13, 0.65);
+  --overlay-borderColor: #05080D;
+  --shadow-resting-xsmall: none;
+  --shadow-resting-small: 0 1px 0 rgba(5, 8, 13, 0.15);
+  --shadow-floating-medium: 0 8px 24px rgba(5, 8, 13, 0.2), 0 0 0 1px #05080D;
+  --shadow-floating-large: 0 16px 40px rgba(5, 8, 13, 0.25), 0 0 0 1px #05080D;
+  --data-series-1: #054EA8;
+  --data-series-2: #155E75;
+  --data-series-3: #0F5334;
+  --data-series-4: #734200;
+  --data-series-5: #881322;
+  --data-series-6: #472491;
+  --sigaint-fgColor-signal: #155E75;
+  --sigaint-bgColor-signal-muted: #CFFAFE;
+  --sigaint-bgColor-signal-emphasis: #155E75;
+  --sigaint-borderColor-signal-muted: #155E75;
+  --sigaint-surface-terminal: #030508;
+  --sigaint-fgColor-terminal: #FFFFFF;
+  --sigaint-borderColor-terminal: #526071;
+  --sigaint-accent-gradient: linear-gradient(90deg, #054EA8 0%, #155E75 100%);
+  --sigaint-pattern-opacity: 0.04;
+}

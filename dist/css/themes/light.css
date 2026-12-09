@@ -1,0 +1,96 @@
+/* ==========================================================================
+ * Sigaint Design System v3.0 — Generated File (DO NOT EDIT DIRECTLY)
+ * Source: tokens/*.tokens.json | Build: npm run build:tokens
+ * Architecture: GitHub Primer Functional Tokens (Arctic Blue & Obsidian)
+ * ========================================================================== */
+
+:root,
+[data-color-mode="light"][data-light-theme="light"],
+[data-color-mode="light"]:not([data-light-theme]),
+[data-color-mode="auto"][data-light-theme="light"],
+[data-color-mode="auto"]:not([data-light-theme]) {
+  color-scheme: light;
+  --bgColor-default: #FFFFFF;
+  --bgColor-muted: #F6F8FA;
+  --bgColor-inset: #EAEFF4;
+  --bgColor-emphasis: #0D131A;
+  --bgColor-emphasis-subtle: #EEF2F6;
+  --bgColor-disabled: #EAEFF4;
+  --bgColor-transparent: transparent;
+  --bgColor-neutral-muted: rgba(82, 96, 113, 0.12);
+  --bgColor-neutral-emphasis: #526071;
+  --bgColor-accent-muted: #EFF7FF;
+  --bgColor-accent-emphasis: #0B63CE;
+  --bgColor-success-muted: #ECFDF3;
+  --bgColor-success-emphasis: #157347;
+  --bgColor-attention-muted: #FFFBEB;
+  --bgColor-attention-emphasis: #9A5B00;
+  --bgColor-danger-muted: #FFF1F2;
+  --bgColor-danger-emphasis: #C81E32;
+  --bgColor-done-muted: #F5F3FF;
+  --bgColor-done-emphasis: #6D42C7;
+  --fgColor-default: #0D131A;
+  --fgColor-muted: #526071;
+  --fgColor-onEmphasis: #FFFFFF;
+  --fgColor-disabled: #8B9BB0;
+  --fgColor-link: #0B63CE;
+  --fgColor-accent: #0B63CE;
+  --fgColor-success: #157347;
+  --fgColor-attention: #9A5B00;
+  --fgColor-danger: #C81E32;
+  --fgColor-done: #6D42C7;
+  --borderColor-default: #D0D9E2;
+  --borderColor-muted: #E1E7EE;
+  --borderColor-emphasis: #6B7E96;
+  --borderColor-disabled: #E1E7EE;
+  --borderColor-accent-muted: rgba(11, 99, 206, 0.35);
+  --borderColor-accent-emphasis: #0B63CE;
+  --borderColor-success-muted: rgba(21, 115, 71, 0.32);
+  --borderColor-success-emphasis: #157347;
+  --borderColor-attention-muted: rgba(154, 91, 0, 0.32);
+  --borderColor-attention-emphasis: #9A5B00;
+  --borderColor-danger-muted: rgba(200, 30, 50, 0.32);
+  --borderColor-danger-emphasis: #C81E32;
+  --borderColor-done-muted: rgba(109, 66, 199, 0.32);
+  --borderColor-done-emphasis: #6D42C7;
+  --control-bgColor-rest: #F6F8FA;
+  --control-bgColor-hover: #EAEFF4;
+  --control-bgColor-active: #DFE6EE;
+  --control-bgColor-disabled: #EAEFF4;
+  --control-borderColor-rest: #D0D9E2;
+  --control-borderColor-hover: #B3C0CE;
+  --control-borderColor-selected: #0B63CE;
+  --control-fgColor-rest: #0D131A;
+  --control-fgColor-placeholder: #6B7E96;
+  --button-primary-bgColor-rest: #0B63CE;
+  --button-primary-bgColor-hover: #054EA8;
+  --button-primary-bgColor-active: #042F66;
+  --button-primary-fgColor-rest: #FFFFFF;
+  --button-primary-borderColor-rest: rgba(4, 47, 102, 0.2);
+  --button-danger-bgColor-rest: #C81E32;
+  --button-danger-bgColor-hover: #A61628;
+  --button-danger-fgColor-rest: #FFFFFF;
+  --focus-outlineColor: #0B63CE;
+  --overlay-bgColor: #FFFFFF;
+  --overlay-backdrop-bgColor: rgba(11, 15, 20, 0.48);
+  --overlay-borderColor: #D0D9E2;
+  --shadow-resting-xsmall: 0 1px 0 rgba(13, 19, 26, 0.04);
+  --shadow-resting-small: 0 1px 2px rgba(13, 19, 26, 0.06), 0 1px 1px rgba(13, 19, 26, 0.04);
+  --shadow-floating-medium: 0 8px 24px rgba(13, 19, 26, 0.12), 0 1px 3px rgba(13, 19, 26, 0.06);
+  --shadow-floating-large: 0 16px 40px rgba(13, 19, 26, 0.16), 0 2px 6px rgba(13, 19, 26, 0.08);
+  --data-series-1: #0B63CE;
+  --data-series-2: #0E7490;
+  --data-series-3: #157347;
+  --data-series-4: #9A5B00;
+  --data-series-5: #C81E32;
+  --data-series-6: #6D42C7;
+  --sigaint-fgColor-signal: #0E7490;
+  --sigaint-bgColor-signal-muted: #ECFEFF;
+  --sigaint-bgColor-signal-emphasis: #0E7490;
+  --sigaint-borderColor-signal-muted: rgba(14, 116, 144, 0.30);
+  --sigaint-surface-terminal: #070A0E;
+  --sigaint-fgColor-terminal: #E6EDF3;
+  --sigaint-borderColor-terminal: #27313E;
+  --sigaint-accent-gradient: linear-gradient(90deg, #0B63CE 0%, #0E7490 100%);
+  --sigaint-pattern-opacity: 0.05;
+}

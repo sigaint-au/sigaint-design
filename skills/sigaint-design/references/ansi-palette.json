@@ -1,0 +1,63 @@
+{
+  "$meta": {
+    "name": "Sigaint Arctic Blue & Obsidian — ANSI Terminal Palette",
+    "version": "3.0.0",
+    "description": "Canonical 16-color ANSI palette engineered for Linux consulting, SSH sessions, logs, and TUI tooling."
+  },
+  "dark": {
+    "background": "#0B0F14",
+    "surface": "#131920",
+    "foreground": "#E6EDF3",
+    "muted": "#8B9BB0",
+    "cursor": "#3B9EFF",
+    "cursorText": "#0B0F14",
+    "selectionBackground": "#1A3A5C",
+    "selectionForeground": "#E6EDF3",
+    "ansi": {
+      "0_black": "#131920",
+      "1_red": "#F85149",
+      "2_green": "#3FB950",
+      "3_yellow": "#E3B341",
+      "4_blue": "#58A6FF",
+      "5_magenta": "#A371F7",
+      "6_cyan": "#22D3EE",
+      "7_white": "#D0D9E2",
+      "8_brightBlack": "#6B7E96",
+      "9_brightRed": "#FF7B72",
+      "10_brightGreen": "#56D364",
+      "11_brightYellow": "#F0C65A",
+      "12_brightBlue": "#79C0FF",
+      "13_brightMagenta": "#BC8CFF",
+      "14_brightCyan": "#67E8F9",
+      "15_brightWhite": "#FFFFFF"
+    }
+  },
+  "light": {
+    "background": "#FFFFFF",
+    "surface": "#F6F8FA",
+    "foreground": "#0D131A",
+    "muted": "#526071",
+    "cursor": "#0B63CE",
+    "cursorText": "#FFFFFF",
+    "selectionBackground": "#D9ECFF",
+    "selectionForeground": "#0D131A",
+    "ansi": {
+      "0_black": "#0D131A",
+      "1_red": "#C81E32",
+      "2_green": "#157347",
+      "3_yellow": "#9A5B00",
+      "4_blue": "#0B63CE",
+      "5_magenta": "#6D42C7",
+      "6_cyan": "#0E7490",
+      "7_white": "#526071",
+      "8_brightBlack": "#6B7E96",
+      "9_brightRed": "#A61628",
+      "10_brightGreen": "#1A7F37",
+      "11_brightYellow": "#B4690E",
+      "12_brightBlue": "#1765D8",
+      "13_brightMagenta": "#8957E5",
+      "14_brightCyan": "#0891B2",
+      "15_brightWhite": "#05080D"
+    }
+  }
+}

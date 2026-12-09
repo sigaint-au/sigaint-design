@@ -1,0 +1,26 @@
+{
+  "name": "@sigaint/design-system",
+  "version": "3.0.0",
+  "description": "Sigaint Design System v3.0 — GitHub Primer-based tokens, Arctic Blue & Obsidian themes, optically refined brand assets, AI consumption pack, CLI presets, and interactive showcase.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "build:llms": "node scripts/build-llms.mjs",
+    "validate": "node scripts/validate-system.mjs",
+    "build": "npm run build:tokens && npm run build:assets && npm run build:llms && npm run validate"
+  },
+  "keywords": [
+    "sigaint",
+    "design-system",
+    "primer",
+    "design-tokens",
+    "dtcg",
+    "tailwind",
+    "daisyui",
+    "linux",
+    "ai-ready"
+  ],
+  "license": "Proprietary"
+}

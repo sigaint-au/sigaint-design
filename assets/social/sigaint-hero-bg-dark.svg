@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Sigaint Obsidian Hero Backdrop">
+  <title>Sigaint Obsidian Hero Backdrop</title>
+  <defs>
+    <radialGradient id="glowBlue" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#3B9EFF" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0B0F14" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid48" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#27313E" stroke-width="1" opacity="0.38"/>
+      <circle cx="48" cy="48" r="1.2" fill="#58A6FF" opacity="0.32"/>
+    </pattern>
+    <linearGradient id="accentTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B9EFF"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#0B0F14"/>
+  <rect width="1920" height="1080" fill="url(#grid48)"/>
+  <rect width="1920" height="1080" fill="url(#glowBlue)"/>
+  <rect width="1920" height="4" fill="url(#accentTop)"/>
+  <g transform="translate(1480 540)" opacity="0.28">
+    <circle r="180" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="4 10"/>
+    <circle r="310" fill="none" stroke="#3B9EFF" stroke-width="1.2"/>
+    <circle r="440" fill="none" stroke="#27313E" stroke-width="1.2"/>
+    <circle r="570" fill="none" stroke="#27313E" stroke-width="1" stroke-dasharray="2 12"/>
+    <path d="M-600 0H600M0 -600V600" stroke="#27313E" stroke-width="1" opacity="0.5"/>
+    <circle r="5" fill="#22D3EE" opacity="0.7"/>
+  </g>
+</svg>

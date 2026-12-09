@@ -1,0 +1,39 @@
+# Sigaint Design System v3.0
+
+> Sigaint Design System v3.0 — GitHub Primer visual principles and aesthetic powered by DaisyUI v5 (Tailwind CSS v4) components. Arctic Blue & Obsidian 4-theme WCAG AA/AAA palette, optically refined S-Eye brand assets, logo-free architectural grid patterns, Lucide 1.5px icons, Dual Density, Mermaid diagrams, and Linux CLI presets.
+
+## AI Quick-Start Pack
+- [System Prompt & Hard Invariants](ai/system-prompt.md): Copy-pasteable rules for AGENTS.md, CLAUDE.md, and .cursorrules.
+- [Primer UI Patterns & Placement](ai/primer-patterns.md): Layouts (`PageLayout`, `SplitPageLayout`, `PageHeader`), action hierarchy, formatting, and exact component placement.
+- [Token Cheatsheet](ai/token-cheatsheet.md): Intent-to-token lookup for DaisyUI v5 and Primer CSS.
+- [Multi-Stack Component Recipes](ai/component-recipes.md): Ready-to-use code for HTML/HTMX/Templ, Tailwind v4, React/TS, DaisyUI v5, and Web Components/Vue/Svelte.
+- [Brand Voice & UX Writing](ai/brand-voice-and-ux.md): Copywriting standards for Linux consulting, engineering, and managed operations.
+- [Portable Agent Skill](skills/sigaint-design/SKILL.md): Reusable skill definition for AI agents.
+
+## Machine-Readable Artifacts
+- [Resolved Flat Design Tokens (JSON)](dist/json/tokens.flat.json): All base & 4-theme semantic tokens resolved to concrete values.
+- [Brand Asset Manifest (JSON)](assets/MANIFEST.json): Complete catalog of logos, favicons, 3-pattern suite, and social cards with usage guardrails.
+- [DaisyUI v5 Theme Plugin (Package Build)](dist/css/sigaint-daisyui-plugin.css): `@plugin "daisyui/theme"` definitions (`sigaint-dark`, `sigaint-light`, `sigaint-dark-hc`, `sigaint-light-hc`), `@theme` fonts, Primer component calibrations, and `.sg-*` utilities.
+- [DaisyUI v5 Theme Preset (CDN / Static)](dist/css/sigaint-daisyui.css): Zero-build `[data-theme]` definitions, Primer component calibrations, and `.sg-*` utilities.
+- [DaisyUI v5 Primer Calibration Layer](dist/css/sigaint-daisyui-components.css): Standalone Primer calibration CSS (already bundled in both DaisyUI files above).
+- [Unified Primer CSS Variables](dist/css/sigaint-primer.css): Low-level Primer CSS custom properties for non-Tailwind projects.
+- [Tailwind CSS v4 Bridge](dist/css/sigaint-tailwind.css): Optional `@theme` mapping onto Sigaint Primer tokens.
+- [Print / Proposal CSS](dist/css/sigaint-print.css): `@media print` rules for client SOWs and PDFs.
+- [ANSI Terminal Palette (JSON)](cli/ansi-palette.json): 16-color Linux terminal specification.
+
+## Human Documentation
+- [00 — Overview & Architecture](docs/00-overview.md)
+- [01 — Brand Identity, Logos & Sub-Brands](docs/01-brand-identity.md)
+- [02 — Color System (Arctic Blue & Obsidian)](docs/02-color-system.md)
+- [03 — Typography & Tabular Numerals](docs/03-typography.md)
+- [04 — Spacing, Dual Density, Layout & Icons](docs/04-spacing-layout-elevation.md)
+- [05 — Brand Patterns & Imagery](docs/05-patterns-and-imagery.md)
+- [06 — Primer Component Specifications](docs/06-components.md)
+- [07 — Linux CLI & Terminal Themes](docs/07-cli-and-terminal.md)
+- [08 — Mermaid Diagrams, Print PDFs & Slides](docs/08-diagrams-print-and-slides.md)
+- [09 — Primer UI Patterns: Layouts, Actions, Formatting & Placement](docs/09-primer-patterns-and-placement.md)
+- [Changelog & v2.1 -> v3.0 Migration Guide](docs/CHANGELOG.md)
+
+## Visual Reference
+- [Brand Reference Sheet (PNG)](assets/social/sigaint-brand-sheet.png): Single-frame visual overview for multimodal AI models and human review.
+- [Interactive Living Showcase](showcase/index.html): Zero-build browser showcase with 4-theme & Dual Density toggles.

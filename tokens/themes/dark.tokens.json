@@ -1,0 +1,106 @@
+{
+  "$description": "Sigaint Design System v3.0 — Dark Theme (Obsidian & Arctic Blue, GitHub Primer Functional Tokens).",
+  "bgColor": {
+    "default": { "$type": "color", "$value": "{base.color.obsidian.11}" },
+    "muted": { "$type": "color", "$value": "{base.color.obsidian.10}" },
+    "inset": { "$type": "color", "$value": "{base.color.obsidian.12}" },
+    "emphasis": { "$type": "color", "$value": "{base.color.obsidian.inkDark}" },
+    "emphasis-subtle": { "$type": "color", "$value": "{base.color.obsidian.9}" },
+    "disabled": { "$type": "color", "$value": "{base.color.obsidian.10}" },
+    "transparent": { "$type": "color", "$value": "{base.color.transparent}" },
+    "neutral-muted": { "$type": "color", "$value": "rgba(139, 155, 176, 0.16)" },
+    "neutral-emphasis": { "$type": "color", "$value": "{base.color.obsidian.5}" },
+    "accent-muted": { "$type": "color", "$value": "rgba(59, 158, 255, 0.14)" },
+    "accent-emphasis": { "$type": "color", "$value": "{base.color.arctic.6}" },
+    "success-muted": { "$type": "color", "$value": "rgba(63, 185, 80, 0.14)" },
+    "success-emphasis": { "$type": "color", "$value": "{base.color.emerald.5}" },
+    "attention-muted": { "$type": "color", "$value": "rgba(227, 179, 65, 0.14)" },
+    "attention-emphasis": { "$type": "color", "$value": "{base.color.amber.5}" },
+    "danger-muted": { "$type": "color", "$value": "rgba(248, 81, 73, 0.14)" },
+    "danger-emphasis": { "$type": "color", "$value": "{base.color.crimson.5}" },
+    "done-muted": { "$type": "color", "$value": "rgba(163, 113, 247, 0.14)" },
+    "done-emphasis": { "$type": "color", "$value": "{base.color.violet.5}" }
+  },
+  "fgColor": {
+    "default": { "$type": "color", "$value": "{base.color.obsidian.inkDark}" },
+    "muted": { "$type": "color", "$value": "{base.color.obsidian.4}" },
+    "onEmphasis": { "$type": "color", "$value": "{base.color.white}" },
+    "disabled": { "$type": "color", "$value": "{base.color.obsidian.6}" },
+    "link": { "$type": "color", "$value": "{base.color.arctic.4}" },
+    "accent": { "$type": "color", "$value": "{base.color.arctic.4}" },
+    "success": { "$type": "color", "$value": "{base.color.emerald.4}" },
+    "attention": { "$type": "color", "$value": "{base.color.amber.4}" },
+    "danger": { "$type": "color", "$value": "{base.color.crimson.4}" },
+    "done": { "$type": "color", "$value": "{base.color.violet.4}" }
+  },
+  "borderColor": {
+    "default": { "$type": "color", "$value": "{base.color.obsidian.8}" },
+    "muted": { "$type": "color", "$value": "#1B232D" },
+    "emphasis": { "$type": "color", "$value": "{base.color.obsidian.6}" },
+    "disabled": { "$type": "color", "$value": "#1B232D" },
+    "accent-muted": { "$type": "color", "$value": "rgba(88, 166, 255, 0.35)" },
+    "accent-emphasis": { "$type": "color", "$value": "{base.color.arctic.5}" },
+    "success-muted": { "$type": "color", "$value": "rgba(63, 185, 80, 0.35)" },
+    "success-emphasis": { "$type": "color", "$value": "{base.color.emerald.4}" },
+    "attention-muted": { "$type": "color", "$value": "rgba(227, 179, 65, 0.35)" },
+    "attention-emphasis": { "$type": "color", "$value": "{base.color.amber.4}" },
+    "danger-muted": { "$type": "color", "$value": "rgba(248, 81, 73, 0.35)" },
+    "danger-emphasis": { "$type": "color", "$value": "{base.color.crimson.4}" },
+    "done-muted": { "$type": "color", "$value": "rgba(163, 113, 247, 0.35)" },
+    "done-emphasis": { "$type": "color", "$value": "{base.color.violet.4}" }
+  },
+  "control": {
+    "bgColor-rest": { "$type": "color", "$value": "{base.color.obsidian.10}" },
+    "bgColor-hover": { "$type": "color", "$value": "{base.color.obsidian.9}" },
+    "bgColor-active": { "$type": "color", "$value": "#242E3B" },
+    "bgColor-disabled": { "$type": "color", "$value": "{base.color.obsidian.12}" },
+    "borderColor-rest": { "$type": "color", "$value": "{base.color.obsidian.8}" },
+    "borderColor-hover": { "$type": "color", "$value": "{base.color.obsidian.7}" },
+    "borderColor-selected": { "$type": "color", "$value": "{base.color.arctic.5}" },
+    "fgColor-rest": { "$type": "color", "$value": "{base.color.obsidian.inkDark}" },
+    "fgColor-placeholder": { "$type": "color", "$value": "{base.color.obsidian.5}" }
+  },
+  "button": {
+    "primary-bgColor-rest": { "$type": "color", "$value": "{base.color.arctic.6}" },
+    "primary-bgColor-hover": { "$type": "color", "$value": "#2574E8" },
+    "primary-bgColor-active": { "$type": "color", "$value": "{base.color.arctic.7}" },
+    "primary-fgColor-rest": { "$type": "color", "$value": "{base.color.white}" },
+    "primary-borderColor-rest": { "$type": "color", "$value": "rgba(255, 255, 255, 0.14)" },
+    "danger-bgColor-rest": { "$type": "color", "$value": "{base.color.crimson.5}" },
+    "danger-bgColor-hover": { "$type": "color", "$value": "{base.color.crimson.4}" },
+    "danger-fgColor-rest": { "$type": "color", "$value": "{base.color.white}" }
+  },
+  "focus": {
+    "outlineColor": { "$type": "color", "$value": "{base.color.arctic.5}" }
+  },
+  "overlay": {
+    "bgColor": { "$type": "color", "$value": "{base.color.obsidian.10}" },
+    "backdrop-bgColor": { "$type": "color", "$value": "rgba(3, 5, 8, 0.72)" },
+    "borderColor": { "$type": "color", "$value": "{base.color.obsidian.8}" }
+  },
+  "shadow": {
+    "resting-xsmall": { "$type": "shadow", "$value": "0 1px 0 rgba(0, 0, 0, 0.4)" },
+    "resting-small": { "$type": "shadow", "$value": "0 1px 3px rgba(0, 0, 0, 0.45)" },
+    "floating-medium": { "$type": "shadow", "$value": "0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(39, 49, 62, 0.8)" },
+    "floating-large": { "$type": "shadow", "$value": "0 20px 48px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(39, 49, 62, 0.9)" }
+  },
+  "data": {
+    "series-1": { "$type": "color", "$value": "{base.color.arctic.4}" },
+    "series-2": { "$type": "color", "$value": "{base.color.signal.4}" },
+    "series-3": { "$type": "color", "$value": "{base.color.emerald.4}" },
+    "series-4": { "$type": "color", "$value": "{base.color.amber.4}" },
+    "series-5": { "$type": "color", "$value": "{base.color.crimson.4}" },
+    "series-6": { "$type": "color", "$value": "{base.color.violet.4}" }
+  },
+  "sigaint": {
+    "fgColor-signal": { "$type": "color", "$value": "{base.color.signal.4}" },
+    "bgColor-signal-muted": { "$type": "color", "$value": "rgba(34, 211, 238, 0.14)" },
+    "bgColor-signal-emphasis": { "$type": "color", "$value": "{base.color.signal.6}" },
+    "borderColor-signal-muted": { "$type": "color", "$value": "rgba(34, 211, 238, 0.34)" },
+    "surface-terminal": { "$type": "color", "$value": "{base.color.obsidian.12}" },
+    "fgColor-terminal": { "$type": "color", "$value": "{base.color.obsidian.inkDark}" },
+    "borderColor-terminal": { "$type": "color", "$value": "{base.color.obsidian.8}" },
+    "accent-gradient": { "$type": "color", "$value": "linear-gradient(90deg, #3B9EFF 0%, #22D3EE 100%)" },
+    "pattern-opacity": { "$type": "number", "$value": "0.055" }
+  }
+}

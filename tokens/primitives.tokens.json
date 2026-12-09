@@ -1,0 +1,100 @@
+{
+  "$description": "Sigaint Design System v3.0 — Base Color Primitives (W3C DTCG). NEVER reference primitive tokens directly in component CSS; always use semantic functional tokens.",
+  "base": {
+    "color": {
+      "white": { "$type": "color", "$value": "#FFFFFF", "$description": "Pure white" },
+      "black": { "$type": "color", "$value": "#000000", "$description": "Pure black" },
+      "transparent": { "$type": "color", "$value": "transparent", "$description": "Fully transparent" },
+      "obsidian": {
+        "0": { "$type": "color", "$value": "#F6F8FA", "$description": "Light muted surface" },
+        "1": { "$type": "color", "$value": "#EAEFF4", "$description": "Light inset surface" },
+        "2": { "$type": "color", "$value": "#D0D9E2", "$description": "Light hairline border" },
+        "3": { "$type": "color", "$value": "#B8C5D6", "$description": "Dark high-contrast muted ink" },
+        "4": { "$type": "color", "$value": "#8B9BB0", "$description": "Dark muted ink" },
+        "5": { "$type": "color", "$value": "#6B7E96", "$description": "Neutral cool slate" },
+        "6": { "$type": "color", "$value": "#526071", "$description": "Light muted ink (WCAG AA)" },
+        "7": { "$type": "color", "$value": "#364252", "$description": "Strong slate border / dark HC" },
+        "8": { "$type": "color", "$value": "#27313E", "$description": "Dark hairline border" },
+        "9": { "$type": "color", "$value": "#1C242E", "$description": "Dark elevated / hover surface" },
+        "10": { "$type": "color", "$value": "#131920", "$description": "Dark muted / card surface" },
+        "11": { "$type": "color", "$value": "#0B0F14", "$description": "Obsidian default dark canvas" },
+        "12": { "$type": "color", "$value": "#070A0E", "$description": "Terminal / code inset surface" },
+        "13": { "$type": "color", "$value": "#030508", "$description": "OLED dark high-contrast canvas" },
+        "inkLight": { "$type": "color", "$value": "#0D131A", "$description": "Primary ink on light canvas (18.66:1)" },
+        "inkDark": { "$type": "color", "$value": "#E6EDF3", "$description": "Primary ink on dark canvas (16.27:1)" }
+      },
+      "arctic": {
+        "0": { "$type": "color", "$value": "#EFF7FF" },
+        "1": { "$type": "color", "$value": "#D9ECFF" },
+        "2": { "$type": "color", "$value": "#B2D8FF" },
+        "3": { "$type": "color", "$value": "#79C0FF", "$description": "Dark high-contrast accent fg" },
+        "4": { "$type": "color", "$value": "#58A6FF", "$description": "Dark accent fg (AAA)" },
+        "5": { "$type": "color", "$value": "#3B9EFF", "$description": "Focus ring & vibrant Arctic accent" },
+        "6": { "$type": "color", "$value": "#1765D8", "$description": "Dark primary CTA emphasis fill" },
+        "7": { "$type": "color", "$value": "#0B63CE", "$description": "Light primary accent fg & CTA fill" },
+        "8": { "$type": "color", "$value": "#054EA8", "$description": "Light high-contrast accent fg (AAA)" },
+        "9": { "$type": "color", "$value": "#042F66" }
+      },
+      "signal": {
+        "0": { "$type": "color", "$value": "#ECFEFF" },
+        "1": { "$type": "color", "$value": "#CFFAFE" },
+        "2": { "$type": "color", "$value": "#A5F3FC" },
+        "3": { "$type": "color", "$value": "#67E8F9", "$description": "Dark high-contrast telemetry cyan" },
+        "4": { "$type": "color", "$value": "#22D3EE", "$description": "Dark telemetry & pattern cyan" },
+        "5": { "$type": "color", "$value": "#06B6D4" },
+        "6": { "$type": "color", "$value": "#0891B2", "$description": "Dark telemetry emphasis fill" },
+        "7": { "$type": "color", "$value": "#0E7490", "$description": "Light telemetry cyan fg (AA)" },
+        "8": { "$type": "color", "$value": "#155E75", "$description": "Light high-contrast telemetry cyan" },
+        "9": { "$type": "color", "$value": "#083344" }
+      },
+      "emerald": {
+        "0": { "$type": "color", "$value": "#ECFDF3" },
+        "1": { "$type": "color", "$value": "#D1FAE5" },
+        "2": { "$type": "color", "$value": "#A7F3D0" },
+        "3": { "$type": "color", "$value": "#56D364" },
+        "4": { "$type": "color", "$value": "#3FB950" },
+        "5": { "$type": "color", "$value": "#238636" },
+        "6": { "$type": "color", "$value": "#1A7F37" },
+        "7": { "$type": "color", "$value": "#157347" },
+        "8": { "$type": "color", "$value": "#0F5334" },
+        "9": { "$type": "color", "$value": "#052E16" }
+      },
+      "amber": {
+        "0": { "$type": "color", "$value": "#FFFBEB" },
+        "1": { "$type": "color", "$value": "#FEF3C7" },
+        "2": { "$type": "color", "$value": "#FDE68A" },
+        "3": { "$type": "color", "$value": "#F0C65A" },
+        "4": { "$type": "color", "$value": "#E3B341" },
+        "5": { "$type": "color", "$value": "#D29922" },
+        "6": { "$type": "color", "$value": "#B4690E" },
+        "7": { "$type": "color", "$value": "#9A5B00" },
+        "8": { "$type": "color", "$value": "#734200" },
+        "9": { "$type": "color", "$value": "#451A03" }
+      },
+      "crimson": {
+        "0": { "$type": "color", "$value": "#FFF1F2" },
+        "1": { "$type": "color", "$value": "#FFE4E6" },
+        "2": { "$type": "color", "$value": "#FECDD3" },
+        "3": { "$type": "color", "$value": "#FF7B72" },
+        "4": { "$type": "color", "$value": "#F85149" },
+        "5": { "$type": "color", "$value": "#DA3633" },
+        "6": { "$type": "color", "$value": "#C81E32" },
+        "7": { "$type": "color", "$value": "#A61628" },
+        "8": { "$type": "color", "$value": "#881322" },
+        "9": { "$type": "color", "$value": "#4C0519" }
+      },
+      "violet": {
+        "0": { "$type": "color", "$value": "#F5F3FF" },
+        "1": { "$type": "color", "$value": "#EDE9FE" },
+        "2": { "$type": "color", "$value": "#DDD6FE" },
+        "3": { "$type": "color", "$value": "#BC8CFF" },
+        "4": { "$type": "color", "$value": "#A371F7" },
+        "5": { "$type": "color", "$value": "#8957E5" },
+        "6": { "$type": "color", "$value": "#6D42C7" },
+        "7": { "$type": "color", "$value": "#5B33B0" },
+        "8": { "$type": "color", "$value": "#472491" },
+        "9": { "$type": "color", "$value": "#2E1065" }
+      }
+    }
+  }
+}

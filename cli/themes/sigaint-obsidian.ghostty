@@ -1,0 +1,27 @@
+# Sigaint Obsidian (Arctic Blue & Obsidian) — Ghostty Theme
+# Copy to ~/.config/ghostty/themes/sigaint-obsidian and set:
+#   theme = sigaint-obsidian
+
+background = #0b0f14
+foreground = #e6edf3
+cursor-color = #3b9eff
+cursor-text = #0b0f14
+selection-background = #1a3a5c
+selection-foreground = #e6edf3
+
+palette = 0=#131920
+palette = 1=#f85149
+palette = 2=#3fb950
+palette = 3=#e3b341
+palette = 4=#58a6ff
+palette = 5=#a371f7
+palette = 6=#22d3ee
+palette = 7=#d0d9e2
+palette = 8=#6b7e96
+palette = 9=#ff7b72
+palette = 10=#56d364
+palette = 11=#f0c65a
+palette = 12=#79c0ff
+palette = 13=#bc8cff
+palette = 14=#67e8f9
+palette = 15=#ffffff

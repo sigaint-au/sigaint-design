@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en" data-theme="sigaint-dark" data-color-mode="dark" data-dark-theme="dark" data-light-theme="light" data-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sigaint Design System v3.0 — DaisyUI v5 + Primer Living Showcase</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logos/svg/sigaint-favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+    <!-- Pure CSS variable layers (zero element resets) for Color Explorer & Charts -->
+    <link rel="stylesheet" href="../dist/css/primitives.css" />
+    <link rel="stylesheet" href="../dist/css/themes/light.css" />
+    <link rel="stylesheet" href="../dist/css/themes/dark.css" />
+    <link rel="stylesheet" href="../dist/css/themes/light-high-contrast.css" />
+    <link rel="stylesheet" href="../dist/css/themes/dark-high-contrast.css" />
+
+    <!-- DaisyUI v5 + Tailwind CSS v4 Browser Runtime (CDN ONLY — no @plugin directives) -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Sigaint 4-Theme DaisyUI v5 Overrides + Print + Showcase Layout -->
+    <link rel="stylesheet" href="../dist/css/sigaint-daisyui.css" />
+    <link rel="stylesheet" href="../dist/css/sigaint-print.css" media="print" />
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body class="bg-base-200 text-base-content antialiased min-h-screen">
+    <!-- Persistent Primer-Style DaisyUI Navbar -->
+    <header class="sticky top-0 z-40 bg-base-100 border-b border-base-300">
+      <div class="navbar max-w-7xl mx-auto px-4 sm:px-6 min-h-14 gap-3 flex-wrap">
+        <div class="navbar-start gap-3 w-auto">
+          <a href="#top" class="inline-flex items-center gap-2.5" aria-label="Sigaint Home">
+            <img id="nav-logo" src="../assets/logos/svg/sigaint-horizontal-dark.svg" alt="Sigaint" class="h-6 w-auto object-contain" />
+            <span class="badge badge-soft badge-accent badge-sm font-mono">v3.0</span>
+          </a>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-base-content/70" aria-label="Sections">
+          <a href="#brand" class="hover:text-base-content transition-colors">Brand</a>
+          <a href="#colors" class="hover:text-base-content transition-colors">Colors</a>
+          <a href="#typography" class="hover:text-base-content transition-colors">Type</a>
+          <a href="#patterns" class="hover:text-base-content transition-colors">Grids</a>
+          <a href="#bento" class="hover:text-base-content transition-colors">Bento</a>
+          <a href="#tabs-nav" class="hover:text-base-content transition-colors">Tabs &amp; Nav</a>
+          <a href="#primer-patterns" class="hover:text-base-content transition-colors">Primer</a>
+          <a href="#components" class="hover:text-base-content transition-colors">Components</a>
+          <a href="#cli" class="hover:text-base-content transition-colors">CLI</a>
+        </nav>
+
+        <div class="navbar-end gap-2 w-auto ml-auto flex-wrap">
+          <div class="join border border-base-300 rounded-field bg-base-200 p-0.5" role="group" aria-label="Theme selector">
+            <button type="button" class="btn btn-xs join-item btn-ghost sc-theme-btn" data-set-theme="light">Light</button>
+            <button type="button" class="btn btn-xs join-item btn-primary sc-theme-btn" data-set-theme="dark">Dark</button>
+            <button type="button" class="btn btn-xs join-item btn-ghost sc-theme-btn" data-set-theme="light_high_contrast">Light HC</button>
+            <button type="button" class="btn btn-xs join-item btn-ghost sc-theme-btn" data-set-theme="dark_high_contrast">Dark HC</button>
+          </div>
+          <div class="join border border-base-300 rounded-field bg-base-200 p-0.5" role="group" aria-label="Density selector">
+            <button type="button" class="btn btn-xs join-item btn-primary sc-density-btn" data-set-density="compact">Compact</button>
+            <button type="button" class="btn btn-xs join-item btn-ghost sc-density-btn" data-set-density="comfortable">Comfortable</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="relative overflow-hidden border-b border-base-300 sg-accent-top py-12 sm:py-16">
+      <div class="sc-hero-pattern" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          PRIMER DESIGN PRINCIPLES  //  DAISYUI v5 COMPONENTS  //  ARCTIC BLUE &amp; OBSIDIAN
+        </div>
+        <h1 class="sg-heading text-3xl sm:text-5xl font-bold tracking-tight">
+          Sigaint Design System <span class="text-info">v3.0</span>
+        </h1>
+        <p class="max-w-2xl text-base text-base-content/70">
+          GitHub Primer's flat architectural precision (<code>--depth: 0</code>, <code>1px</code> borders, <code>4px</code> grid, <code>tabular-nums</code>)
+          implemented directly on <strong>DaisyUI v5</strong> for <strong>Linux consulting</strong>, <strong>software development</strong>, and <strong>managed services</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-sm" data-density-btn href="#bento">
+            <svg class="sc-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            Explore Bento &amp; Components
+          </a>
+          <a class="btn btn-sm border-base-300" data-density-btn href="#colors">
+            <svg class="sc-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Inspect Tokens
+          </a>
+          <button type="button" class="btn btn-sm border-base-300" data-density-btn id="open-modal-btn">
+            <svg class="sc-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            AI &amp; Fairway Quick-Start
+          </button>
+        </div>
+
+        <div class="stats stats-vertical md:stats-horizontal w-full border border-base-300 bg-base-100">
+          <div class="stat">
+            <div class="stat-title font-mono text-xs uppercase tracking-wider">DaisyUI v5 Themes</div>
+            <div class="stat-value font-mono tabular-nums text-2xl">4</div>
+            <div class="stat-desc">sigaint-light · dark · light-hc · dark-hc</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title font-mono text-xs uppercase tracking-wider">WCAG 2.1 Audit</div>
+            <div class="stat-value font-mono tabular-nums text-2xl text-success">AA / AAA</div>
+            <div class="stat-desc">18/18 automated checks via npm run validate</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title font-mono text-xs uppercase tracking-wider">Primer Geometry</div>
+            <div class="stat-value font-mono tabular-nums text-2xl text-accent">1px · Flat</div>
+            <div class="stat-desc">--depth: 0 · --noise: 0 · 6px/8px radii</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title font-mono text-xs uppercase tracking-wider">Iconography</div>
+            <div class="stat-value font-mono tabular-nums text-2xl text-info">Lucide 1.5px</div>
+            <div class="stat-desc">Toggle Compact vs Comfortable density above</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 divide-y divide-base-300">
+      <!-- 01. Brand & Logo Lab -->
+      <section id="brand" class="py-12 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">01 — BRAND IDENTITY &amp; SUB-BRANDS</div>
+            <h2 class="sg-heading text-2xl font-bold">Optically Refined S-Eye Logos</h2>
+            <p class="text-sm text-base-content/70 max-w-2xl">Monochrome is mandatory for navbars, docs, and print. Dual-tone Accent-Iris is approved for hero banners, splash screens, and app icons.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+            <input type="checkbox" class="toggle toggle-primary toggle-sm" id="clearspace-toggle" />
+            <span>Show 1x Clearspace Overlay</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div data-theme="sigaint-dark" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-neutral text-neutral-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">Primary Dark (Monochrome)</span>
+            <div class="sc-clearspace-box"><img src="../assets/logos/svg/sigaint-horizontal-dark.svg" alt="Sigaint Dark Horizontal" width="205" class="object-contain" /></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">sigaint-horizontal-dark.svg</span>
+          </div>
+          <div data-theme="sigaint-light" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-base-100 text-base-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">Primary Light (Monochrome)</span>
+            <div class="sc-clearspace-box"><img src="../assets/logos/svg/sigaint-horizontal-light.svg" alt="Sigaint Light Horizontal" width="205" class="object-contain" /></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">sigaint-horizontal-light.svg</span>
+          </div>
+          <div data-theme="sigaint-dark" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-base-100 text-base-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">Hero Accent-Iris (Approved)</span>
+            <div class="sc-clearspace-box"><img src="../assets/logos/svg/sigaint-horizontal-accent-dark.svg" alt="Sigaint Accent Horizontal" width="205" class="object-contain" /></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">sigaint-horizontal-accent-dark.svg</span>
+          </div>
+          <div data-theme="sigaint-dark" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-base-100 text-base-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">Accent Marks (Arctic &amp; Signal)</span>
+            <div class="flex gap-7 items-center">
+              <img src="../assets/logos/svg/sigaint-mark-accent-dark.svg" alt="Arctic Blue Iris Mark" width="74" class="object-contain" />
+              <img src="../assets/logos/svg/sigaint-mark-signal-dark.svg" alt="Ice Cyan Iris Mark" width="74" class="object-contain" />
+            </div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">mark-accent-dark · mark-signal-dark</span>
+          </div>
+          <div data-theme="sigaint-light" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-base-100 text-base-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">Vertical Stacked Lockup</span>
+            <div class="sc-clearspace-box"><img src="../assets/logos/svg/sigaint-stacked-light.svg" alt="Sigaint Stacked Light" width="114" class="object-contain" /></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">sigaint-stacked-light.svg</span>
+          </div>
+          <div data-theme="sigaint-dark" class="relative min-h-44 p-6 rounded-box border border-base-300 bg-neutral text-neutral-content/70 flex flex-col items-center justify-center gap-3">
+            <span class="absolute top-2.5 left-3 font-mono text-[11px] opacity-85">App Icon &amp; Micro-Tuned Favicons</span>
+            <div class="flex gap-4 items-center">
+              <img src="../assets/logos/svg/sigaint-app-icon-obsidian.svg" alt="Obsidian App Icon" width="60" height="60" class="object-contain" />
+              <img src="../assets/logos/png/favicon-32.png" alt="32px Favicon" width="32" height="32" class="object-contain" />
+              <img src="../assets/logos/png/favicon-16.png" alt="16px Favicon" width="16" height="16" class="object-contain" />
+            </div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] opacity-70">app-icon-obsidian · 32px · 16px</span>
+          </div>
+        </div>
+
+        <!-- Interactive Sub-Brand Lockup Builder -->
+        <div class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+          <div class="card-body gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 pb-3">
+              <strong class="text-sm">Interactive Sub-Brand Lockup Builder</strong>
+              <span class="font-mono text-xs text-base-content/65">[Monochrome Mark] | ProductName [badge-soft badge-accent]</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <fieldset class="fieldset py-0">
+                  <label for="subbrand-name-input" class="label text-xs font-medium text-base-content/80">Product / Platform Name</label>
+                  <input id="subbrand-name-input" class="input input-sm w-full bg-base-200" data-density-input type="text" value="Sarissa" maxlength="24" />
+                </fieldset>
+                <fieldset class="fieldset py-0">
+                  <label for="subbrand-badge-input" class="label text-xs font-medium text-base-content/80">Optional Version Pill</label>
+                  <input id="subbrand-badge-input" class="input input-sm w-full font-mono bg-base-200" data-density-input type="text" value="v3.0.0" maxlength="16" />
+                </fieldset>
+              </div>
+              <div class="rounded-box border border-base-300 bg-base-200 p-5 flex justify-center">
+                <div class="sg-subbrand">
+                  <img id="subbrand-mark" src="../assets/logos/svg/sigaint-mark-dark.svg" alt="Sigaint" width="40" height="25" class="object-contain" />
+                  <span class="sg-subbrand-divider"></span>
+                  <span id="subbrand-name-out" class="sg-heading text-base font-bold">Sarissa</span>
+                  <span id="subbrand-badge-out" class="badge badge-soft badge-accent badge-sm font-mono">v3.0.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Color & WCAG Contrast Explorer -->
+      <section id="colors" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">02 — COLOR SYSTEM &amp; WCAG AUDIT</div>
+          <h2 class="sg-heading text-2xl font-bold">Arctic Blue &amp; Obsidian Semantic Tokens</h2>
+          <p class="text-sm text-base-content/70">Click any token card to copy its DaisyUI class or CSS variable. Contrast ratios recompute live for all 4 themes.</p>
+        </div>
+
+        <div id="semantic-swatches" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+
+        <div>
+          <h3 class="sg-heading text-base font-bold mb-3">
+            Primitive 10-Step Scales
+            <span class="text-xs font-normal text-base-content/65 ml-2">(Reference only — never hardcode in component CSS)</span>
+          </h3>
+          <div id="primitive-ramps" class="grid gap-2"></div>
+        </div>
+      </section>
+
+      <!-- 03. Typography & Tabular Numerals -->
+      <section id="typography" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">03 — HYBRID ENGINEERING TYPOGRAPHY</div>
+          <h2 class="sg-heading text-2xl font-bold">Arboria / Plus Jakarta Sans + Inter + JetBrains Mono</h2>
+          <p class="text-sm text-base-content/70">Geometric brand headings paired with Primer UI readability and mandatory <code>tabular-nums</code> telemetry alignment.</p>
+        </div>
+
+        <div class="card card-border bg-base-100 border-base-300">
+          <div class="card-body divide-y divide-base-300 p-0">
+            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 p-4 items-baseline">
+              <span class="font-mono text-xs text-base-content/65">Display · 40px / 700</span>
+              <div class="sg-heading text-3xl sm:text-4xl font-bold tracking-tight">Deterministic Linux Engineering</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 p-4 items-baseline">
+              <span class="font-mono text-xs text-base-content/65">Title Medium · 24px / 700</span>
+              <div class="sg-heading text-2xl font-bold">Managed Infrastructure &amp; Fleet Operations</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 p-4 items-baseline">
+              <span class="font-mono text-xs text-base-content/65">Body Medium · 14px / 400</span>
+              <div class="text-sm">Sigaint engineers resilient Debian, RHEL, and cloud-native platforms with reproducible GitOps automation and calm 24/7 operational ownership.</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2 p-4 items-center">
+              <span class="font-mono text-xs text-base-content/65">Live Tabular Mono</span>
+              <div class="rounded-box bg-neutral text-neutral-content border border-base-300 px-4 py-2.5 flex flex-wrap gap-5 font-mono text-xs tabular-nums">
+                <span>198.51.100.42/24</span>
+                <span class="text-accent">ref: sg-9a4f2c1b</span>
+                <span class="text-success">req/s: <strong id="live-rps">14,820</strong></span>
+                <span class="text-info">p99: <strong id="live-p99">4.21ms</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Logo-Free 3-Pattern Engineering Suite -->
+      <section id="patterns" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">04 — LOGO-FREE 3-PATTERN ENGINEERING SUITE</div>
+          <h2 class="sg-heading text-2xl font-bold">Architectural Grid &amp; Signal Arc Backdrops</h2>
+          <p class="text-sm text-base-content/70">Strictly logo-free geometric textures for hero banners, empty states, and status/block pages. Never place behind dense tables, logs, or prose.</p>
+        </div>
+
+        <div class="card card-border bg-base-100 border-base-300 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-base-300">
+            <div class="join border border-base-300 rounded-field bg-base-200 p-0.5" role="group" aria-label="Pattern selector">
+              <button type="button" class="btn btn-xs join-item btn-primary sc-pat-btn" data-pattern="grid">01 · Engineering Grid</button>
+              <button type="button" class="btn btn-xs join-item btn-ghost sc-pat-btn" data-pattern="blueprint">02 · 32px Blueprint</button>
+              <button type="button" class="btn btn-xs join-item btn-ghost sc-pat-btn" data-pattern="signal-arcs">03 · Signal Arcs</button>
+            </div>
+            <label class="inline-flex items-center gap-3 font-mono text-xs text-base-content/70">
+              <span>Opacity</span>
+              <input id="pattern-opacity" type="range" class="range range-xs range-primary w-28" min="25" max="100" value="85" />
+              <span id="pattern-opacity-val" class="tabular-nums w-9">85%</span>
+            </label>
+          </div>
+          <div id="pattern-stage" class="relative min-h-64 bg-base-200 grid place-items-center p-8 overflow-hidden">
+            <div id="pattern-layer" class="absolute inset-0 pointer-events-none"></div>
+            <div class="relative text-center rounded-box bg-base-100/95 border border-base-300 px-8 py-6 backdrop-blur-xs max-w-md space-y-2">
+              <span class="badge badge-soft badge-accent badge-sm font-mono">LOGO-FREE ARCHITECTURAL GRID</span>
+              <h3 class="sg-heading text-xl font-bold">Calm Depth Without Visual Noise</h3>
+              <p class="text-xs text-base-content/70">Pre-calibrated SVG tiles preserve WCAG text legibility across Dark Obsidian and Crisp Light banners.</p>
+              <div class="pt-1">
+                <button type="button" class="btn btn-xs border-base-300" id="copy-pattern-css">Copy CSS Snippet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Bento Grid Layout (DaisyUI v5 + Tailwind v4 Asymmetric Dashboard) -->
+      <section id="bento" class="py-12 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">05 — BENTO GRID ARCHITECTURE</div>
+            <h2 class="sg-heading text-2xl font-bold">Asymmetric Operational Overview (12-Col Bento)</h2>
+            <p class="text-sm text-base-content/70">Combines DaisyUI v5 <code>card-border</code>, <code>timeline</code>, <code>progress</code>, <code>kbd</code>, <code>dropdown</code>, and <code>status</code> into a calm, Primer-aligned Bento layout.</p>
+          </div>
+          <span class="badge badge-soft badge-info badge-sm font-mono">grid-cols-12 · border-base-300</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Bento Tile 1: Wide Telemetry Graph (7 cols) -->
+          <div class="card card-border card-sm bg-base-100 border-base-300 lg:col-span-7 sg-accent-top" data-density-card>
+            <div class="card-body gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-wider text-base-content/60">Perimeter Telemetry · 24h</span>
+                  <h3 class="sg-heading text-lg font-bold">Edge Throughput &amp; Mitigation</h3>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-xs">
+                  <span class="inline-flex items-center gap-1.5"><span class="status status-info status-xs"></span>Requests</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="status status-accent status-xs"></span>Cache</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="status status-error status-xs"></span>Blocked</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-box bg-base-200 border border-base-300 p-3">
+                  <div class="font-mono text-[11px] uppercase text-base-content/60">Total Req</div>
+                  <div class="font-mono tabular-nums text-xl font-bold text-info">1.24M</div>
+                </div>
+                <div class="rounded-box bg-base-200 border border-base-300 p-3">
+                  <div class="font-mono text-[11px] uppercase text-base-content/60">Blocked 24h</div>
+                  <div class="font-mono tabular-nums text-xl font-bold text-error">8,419</div>
+                </div>
+                <div class="rounded-box bg-base-200 border border-base-300 p-3">
+                  <div class="font-mono text-[11px] uppercase text-base-content/60">SLA Uptime</div>
+                  <div class="font-mono tabular-nums text-xl font-bold text-success">99.998%</div>
+                </div>
+              </div>
+
+              <div class="rounded-box bg-base-200 border border-base-300 p-3">
+                <svg viewBox="0 0 720 150" class="w-full h-auto block" role="img" aria-label="Telemetry chart">
+                  <g stroke="var(--borderColor-muted)" stroke-width="1">
+                    <line x1="0" y1="30" x2="720" y2="30"/>
+                    <line x1="0" y1="75" x2="720" y2="75"/>
+                    <line x1="0" y1="120" x2="720" y2="120"/>
+                  </g>
+                  <path d="M0,118 C80,102 140,74 220,70 C300,66 370,82 460,50 C550,24 630,36 720,18" fill="none" stroke="var(--data-series-1)" stroke-width="2.25"/>
+                  <path d="M0,128 C90,114 165,98 255,94 C345,90 420,100 510,76 C600,56 660,64 720,52" fill="none" stroke="var(--data-series-2)" stroke-width="1.8" stroke-dasharray="5 4"/>
+                  <path d="M0,140 C100,136 200,130 310,124 C420,118 520,126 620,116 C670,112 695,114 720,110" fill="none" stroke="var(--data-series-5)" stroke-width="1.8"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 2: Vertical Operations Timeline (5 cols) -->
+          <div class="card card-border card-sm bg-base-100 border-base-300 lg:col-span-5" data-density-card>
+            <div class="card-body gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="sg-heading text-base font-bold">Fleet Activity Timeline</h3>
+                <span class="badge badge-soft badge-success badge-xs font-mono gap-1">
+                  <span class="status status-success status-xs"></span> live
+                </span>
+              </div>
+              <ul class="timeline timeline-vertical timeline-compact text-xs">
+                <li>
+                  <div class="timeline-middle"><span class="status status-success status-sm"></span></div>
+                  <div class="timeline-end timeline-box bg-base-200 border-base-300 w-full py-2">
+                    <div class="flex justify-between gap-2">
+                      <span class="font-semibold">Canary promoted (6.12.8-lts)</span>
+                      <span class="font-mono tabular-nums text-base-content/55">09:14Z</span>
+                    </div>
+                    <p class="text-base-content/65 mt-0.5">48/48 hosts converged · 0 systemd restarts</p>
+                  </div>
+                  <hr class="bg-base-300" />
+                </li>
+                <li>
+                  <hr class="bg-base-300" />
+                  <div class="timeline-middle"><span class="status status-info status-sm"></span></div>
+                  <div class="timeline-end timeline-box bg-base-200 border-base-300 w-full py-2">
+                    <div class="flex justify-between gap-2">
+                      <span class="font-semibold">WireGuard peer keys rotated</span>
+                      <span class="font-mono tabular-nums text-base-content/55">07:40Z</span>
+                    </div>
+                    <p class="text-base-content/65 mt-0.5 font-mono">mesh: wg0 · au-east ↔ sgp-01</p>
+                  </div>
+                  <hr class="bg-base-300" />
+                </li>
+                <li>
+                  <hr class="bg-base-300" />
+                  <div class="timeline-middle"><span class="status status-accent status-sm"></span></div>
+                  <div class="timeline-end timeline-box bg-base-200 border-base-300 w-full py-2">
+                    <div class="flex justify-between gap-2">
+                      <span class="font-semibold">PostgreSQL PITR verified</span>
+                      <span class="font-mono tabular-nums text-base-content/55">04:00Z</span>
+                    </div>
+                    <p class="text-base-content/65 mt-0.5">Restore drill passed in <span class="font-mono tabular-nums">18.4s</span></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bento Tile 3: Cluster Capacity Progress Bars (4 cols) -->
+          <div class="card card-border card-sm bg-base-100 border-base-300 lg:col-span-4" data-density-card>
+            <div class="card-body gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="sg-heading text-base font-bold">Cluster Resources</h3>
+                <span class="font-mono text-xs text-base-content/60">au-east-prod</span>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1"><span>vCPU Allocation</span><span class="font-mono tabular-nums text-info">64%</span></div>
+                  <progress class="progress progress-primary w-full" value="64" max="100"></progress>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>RAM Utilization</span><span class="font-mono tabular-nums text-accent">51%</span></div>
+                  <progress class="progress progress-accent w-full" value="51" max="100"></progress>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>NVMe ZFS Pool</span><span class="font-mono tabular-nums text-success">38%</span></div>
+                  <progress class="progress progress-success w-full" value="38" max="100"></progress>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>Edge Rate Budget</span><span class="font-mono tabular-nums text-warning">82%</span></div>
+                  <progress class="progress progress-warning w-full" value="82" max="100"></progress>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 4: Keyboard Shortcuts & Quick Actions Dropdown (4 cols) -->
+          <div class="card card-border card-sm bg-base-100 border-base-300 lg:col-span-4" data-density-card>
+            <div class="card-body justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="sg-heading text-base font-bold">Operator Shortcuts</h3>
+                <div>
+                  <button type="button" class="btn btn-xs border-base-300" popovertarget="node-actions-pop" style="anchor-name:--node-actions">
+                    Node Actions
+                    <svg class="w-4 h-4 stroke-[1.5] fill-none stroke-current" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <ul class="dropdown dropdown-end menu bg-base-100 rounded-box z-20 w-52 p-1.5 shadow-lg border border-base-300 text-xs mt-1" popover id="node-actions-pop" style="position-anchor:--node-actions">
+                    <li><button type="button" class="sc-action-item" data-toast="Draining node edge-syd-01...">Drain Node Gracefully</button></li>
+                    <li><button type="button" class="sc-action-item" data-toast="WireGuard keys queued for rotation">Rotate WireGuard Key</button></li>
+                    <li><button type="button" class="sc-action-item" data-toast="Exporting journald snapshot...">Download Journald Bundle</button></li>
+                    <li><button type="button" class="text-error sc-action-item" data-toast="Reboot requires confirmation">Reboot Host</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between rounded-box bg-base-200 border border-base-300 px-3 py-2">
+                  <span>Command Palette</span>
+                  <span class="flex gap-1"><kbd class="kbd kbd-xs">Ctrl</kbd><kbd class="kbd kbd-xs">K</kbd></span>
+                </div>
+                <div class="flex items-center justify-between rounded-box bg-base-200 border border-base-300 px-3 py-2">
+                  <span>Inspect Node Logs</span>
+                  <span class="flex gap-1"><kbd class="kbd kbd-xs">G</kbd><kbd class="kbd kbd-xs">L</kbd></span>
+                </div>
+                <div class="flex items-center justify-between rounded-box bg-base-200 border border-base-300 px-3 py-2">
+                  <span>Switch Theme Mode</span>
+                  <span class="flex gap-1"><kbd class="kbd kbd-xs">Shift</kbd><kbd class="kbd kbd-xs">T</kbd></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Tile 5: Sub-Brand Engine Card (4 cols) -->
+          <div class="card card-border card-sm bg-base-100 border-base-300 lg:col-span-4" data-density-card>
+            <div class="card-body justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <div class="sg-subbrand">
+                  <img id="bento-mark" src="../assets/logos/svg/sigaint-mark-dark.svg" alt="Sigaint" width="32" height="20" class="object-contain" />
+                  <span class="sg-subbrand-divider"></span>
+                  <span class="sg-heading text-sm font-bold">Sarissa</span>
+                </div>
+                <span class="badge badge-soft badge-accent badge-xs font-mono">v3.0.0</span>
+              </div>
+              <p class="text-xs text-base-content/70">Deterministic edge perimeter engine running on Caddy + nftables with sub-millisecond CIDR matching.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-base-300">
+                <span class="inline-flex items-center gap-1.5 text-xs text-success font-mono">
+                  <span class="status status-success status-xs"></span> 3/3 POPs Healthy
+                </span>
+                <button type="button" class="btn btn-soft btn-primary btn-xs sc-action-item" data-toast="Policy diff clean (0 drift)">Verify Sync</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Tabs, Breadcrumbs & Rollout Steps -->
+      <section id="tabs-nav" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">06 — TABS, BREADCRUMBS &amp; PIPELINE STEPS</div>
+          <h2 class="sg-heading text-2xl font-bold">Primer Underline Tabs (`tabs-border`), Box Tabs &amp; Rollout Steps</h2>
+          <p class="text-sm text-base-content/70">Interactive DaisyUI v5 tab panels, hierarchical breadcrumbs, and multi-stage Linux canary rollout steps.</p>
+        </div>
+
+        <!-- Breadcrumbs + Segmented Time Window Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-box bg-base-100 border border-base-300 px-4 py-2.5">
+          <div class="breadcrumbs text-xs p-0">
+            <ul>
+              <li><a href="#tabs-nav">Sigaint</a></li>
+              <li><a href="#tabs-nav">Managed Fleets</a></li>
+              <li><a href="#tabs-nav">au-east-prod</a></li>
+              <li class="font-mono font-semibold text-base-content">edge-syd-01</li>
+            </ul>
+          </div>
+          <div role="tablist" class="tabs tabs-box tabs-xs bg-base-200 border border-base-300">
+            <input type="radio" name="time_window" role="tab" class="tab font-mono" aria-label="15m" />
+            <input type="radio" name="time_window" role="tab" class="tab font-mono" aria-label="1h" />
+            <input type="radio" name="time_window" role="tab" class="tab font-mono" aria-label="24h" checked />
+            <input type="radio" name="time_window" role="tab" class="tab font-mono" aria-label="7d" />
+            <input type="radio" name="time_window" role="tab" class="tab font-mono" aria-label="30d" />
+          </div>
+        </div>
+
+        <!-- Interactive Primer Underline Tabs (tabs-border) -->
+        <div class="card card-border bg-base-100 border-base-300">
+          <div class="card-body p-4 sm:p-5">
+            <div class="tabs tabs-border">
+              <input type="radio" name="host_tabs" class="tab font-medium" aria-label="Overview" checked />
+              <div class="tab-content border-t border-base-300 pt-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="rounded-box bg-base-200 border border-base-300 p-4 space-y-1">
+                    <div class="font-mono text-xs text-base-content/60">OS / KERNEL</div>
+                    <div class="font-mono text-sm font-semibold">Debian 13 · 6.12.8-lts</div>
+                    <span class="badge badge-soft badge-success badge-xs">Livepatch Active</span>
+                  </div>
+                  <div class="rounded-box bg-base-200 border border-base-300 p-4 space-y-1">
+                    <div class="font-mono text-xs text-base-content/60">PUBLIC ENDPOINT</div>
+                    <div class="font-mono text-sm font-semibold tabular-nums">198.51.100.42:443</div>
+                    <span class="badge badge-soft badge-accent badge-xs font-mono">TLS 1.3 · HTTP/3</span>
+                  </div>
+                  <div class="rounded-box bg-base-200 border border-base-300 p-4 space-y-1">
+                    <div class="font-mono text-xs text-base-content/60">GITOPS REVISION</div>
+                    <div class="font-mono text-sm font-semibold tabular-nums">commit 9a4f2c1b</div>
+                    <span class="badge badge-soft badge-info badge-xs">0 Drift Detected</span>
+                  </div>
+                </div>
+              </div>
+
+              <input type="radio" name="host_tabs" class="tab font-medium" aria-label="systemd Unit" />
+              <div class="tab-content border-t border-base-300 pt-4">
+                <div class="mockup-code bg-neutral text-neutral-content border border-base-300 text-xs font-mono">
+                  <pre data-prefix="1"><code>[Unit]</code></pre>
+                  <pre data-prefix="2"><code>Description=Sigaint Managed Edge Perimeter (Sarissa)</code></pre>
+                  <pre data-prefix="3"><code>After=network-online.target wg-quick@wg0.service</code></pre>
+                  <pre data-prefix="4"><code>[Service]</code></pre>
+                  <pre data-prefix="5" class="text-accent"><code>ExecStart=/usr/local/bin/sarissa serve --config /etc/sarissa/policy.yaml</code></pre>
+                  <pre data-prefix="6" class="text-success"><code>Restart=always · MemoryMax=512M · DynamicUser=yes</code></pre>
+                </div>
+              </div>
+
+              <input type="radio" name="host_tabs" class="tab font-medium" aria-label="nftables Policy" />
+              <div class="tab-content border-t border-base-300 pt-4 space-y-2">
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-soft badge-success badge-sm font-mono">allow: 443/tcp (anycast)</span>
+                  <span class="badge badge-soft badge-accent badge-sm font-mono">allow: 51820/udp (wg0)</span>
+                  <span class="badge badge-soft badge-warning badge-sm font-mono">ratelimit: 250 req/s /24</span>
+                  <span class="badge badge-soft badge-error badge-sm font-mono">drop: default input</span>
+                </div>
+                <p class="text-xs text-base-content/70">Policy compiled deterministically from GitOps repo and verified with <code>nft -c -f</code> prior to atomic swap.</p>
+              </div>
+
+              <input type="radio" name="host_tabs" class="tab font-medium" aria-label="Audit Log" />
+              <div class="tab-content border-t border-base-300 pt-4">
+                <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+                  <table class="table table-xs font-mono tabular-nums">
+                    <tbody>
+                      <tr><td class="text-base-content/60">2026-12-09 09:14:02Z</td><td class="text-success">OK</td><td>ansible-canary promoted host=edge-syd-01</td></tr>
+                      <tr><td class="text-base-content/60">2026-12-09 07:40:18Z</td><td class="text-info">INFO</td><td>wg-key-rotate completed peer=sgp-01</td></tr>
+                      <tr><td class="text-base-content/60">2026-12-09 04:00:05Z</td><td class="text-accent">VERIFY</td><td>zfs-snapshot backup checksum verified</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deployment Pipeline Steps -->
+        <div class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+          <div class="card-body gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-sm">Zero-Downtime Kernel Rollout Pipeline (`steps`)</strong>
+              <span class="badge badge-soft badge-warning badge-xs font-mono">Stage 3 of 4 · Canary Active</span>
+            </div>
+            <ul class="steps steps-vertical sm:steps-horizontal w-full text-xs">
+              <li class="step step-primary">Git PR Merged</li>
+              <li class="step step-primary">Ansible Check</li>
+              <li class="step step-accent">10% Canary Cohort</li>
+              <li class="step">Promote Remaining 90%</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. Core DaisyUI v5 Components, Forms, Accordions & Fleet Table -->
+      <section id="components" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">07 — DAISYUI v5 COMPONENT LIBRARY</div>
+          <h2 class="sg-heading text-2xl font-bold">Buttons, Soft Badges, Forms, Alerts, Accordions &amp; Fleet Table</h2>
+          <p class="text-sm text-base-content/70">Use the Compact / Comfortable toggle in the top bar to preview Primer engineering density vs. consulting page density live.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Buttons, Tooltips & Soft Badges -->
+          <div class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+            <div class="card-body gap-4">
+              <div>
+                <h3 class="sg-heading text-base font-bold mb-2.5">Buttons &amp; Tooltips</h3>
+                <div class="flex flex-wrap gap-2">
+                  <div class="tooltip" data-tip="Primary Arctic Blue CTA">
+                    <button type="button" class="btn btn-primary btn-sm" data-density-btn>
+                      <svg class="sc-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      Deploy Policy
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-sm border-base-300" data-density-btn>Inspect Diff</button>
+                  <button type="button" class="btn btn-soft btn-primary btn-sm" data-density-btn>Dry Run</button>
+                  <button type="button" class="btn btn-error btn-sm" data-density-btn id="open-revoke-modal-btn">Revoke key</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-density-btn>Cancel</button>
+                  <button type="button" class="btn btn-sm" data-density-btn disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="sg-heading text-base font-bold mb-2.5">Soft Semantic Badges &amp; Status Dots</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-soft badge-success badge-sm font-mono gap-1.5" data-density-badge><span class="status status-success status-xs"></span>Online · 200 OK</span>
+                  <span class="badge badge-soft badge-primary badge-sm font-mono" data-density-badge>Primary Node</span>
+                  <span class="badge badge-soft badge-accent badge-sm font-mono" data-density-badge>trusted_proxy · v3.0</span>
+                  <span class="badge badge-soft badge-warning badge-sm font-mono gap-1.5" data-density-badge><span class="status status-warning status-xs"></span>Canary · Dry-Run</span>
+                  <span class="badge badge-soft badge-error badge-sm font-mono gap-1.5" data-density-badge><span class="status status-error status-xs"></span>Offline · HTTP 403</span>
+                  <span class="badge badge-soft badge-neutral badge-sm font-mono" data-density-badge>linux-x86_64</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forms (fieldset) & Soft Alerts -->
+          <div class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+            <div class="card-body gap-3">
+              <h3 class="sg-heading text-base font-bold">Forms (`fieldset`) &amp; Alerts (`alert-soft`)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <fieldset class="fieldset py-0">
+                  <label for="cidr-input" class="label text-xs font-medium text-base-content/80">Allowlist CIDR</label>
+                  <input id="cidr-input" class="input input-sm w-full font-mono" data-density-input type="text" value="203.0.113.0/24" />
+                </fieldset>
+                <fieldset class="fieldset py-0">
+                  <label for="cohort-select" class="label text-xs font-medium text-base-content/80">Target Cohort</label>
+                  <select id="cohort-select" class="select select-sm w-full" data-density-select>
+                    <option>au-east-prod (12 nodes)</option>
+                    <option>canary-10pct (2 nodes)</option>
+                    <option>sgp-edge (4 nodes)</option>
+                  </select>
+                </fieldset>
+              </div>
+              <div class="flex flex-wrap items-center gap-5 text-xs pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="checkbox checkbox-primary checkbox-xs" checked />
+                  <span>Validate with <code>nft -c</code></span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="toggle toggle-accent toggle-xs" checked />
+                  <span>Auto-rollback on p99 &gt; 25ms</span>
+                </label>
+              </div>
+              <div class="pt-1">
+                <div role="alert" class="alert alert-soft alert-info text-xs py-2">
+                  <svg class="sc-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span><strong>Single banner rule (Primer):</strong> Kernel 6.12.8-lts canary rollout starts at 02:00 UTC. Never stack multiple banners.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Managed Services Fleet — Titled Table Card (Primer Box) -->
+        <section class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-base-300">
+            <div class="flex items-center gap-2">
+              <h3 class="sg-heading text-sm font-bold">Managed fleet nodes (Primer Box)</h3>
+              <span class="badge badge-ghost badge-sm font-mono tabular-nums">4</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="btn btn-sm sc-action-item" data-toast="Exported 4 rows to CSV" data-density-btn>Export CSV</button>
+              <button type="button" class="btn btn-primary btn-sm sc-action-item" data-toast="Opening enrollment flow..." data-density-btn>Enroll node</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+          <table class="table table-sm" data-density-table>
+            <thead class="bg-base-200 text-xs text-base-content/70">
+              <tr>
+                <th>Managed host</th>
+                <th>Service role</th>
+                <th>IPv4 endpoint</th>
+                <th>Kernel</th>
+                <th>Uptime</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hover:bg-base-200/70">
+                <td class="font-semibold">edge-syd-01</td>
+                <td class="text-base-content/70">Sarissa perimeter · Caddy</td>
+                <td class="font-mono tabular-nums">198.51.100.42</td>
+                <td class="font-mono tabular-nums">6.12.8-lts</td>
+                <td class="font-mono tabular-nums">142d 08h 19m</td>
+                <td><span class="badge badge-soft badge-success badge-sm gap-1.5" data-density-badge><span class="status status-success status-xs"></span>Online</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/70">
+                <td class="font-semibold">db-mel-01</td>
+                <td class="text-base-content/70">PostgreSQL 17 HA primary</td>
+                <td class="font-mono tabular-nums">10.42.8.14</td>
+                <td class="font-mono tabular-nums">6.12.8-lts</td>
+                <td class="font-mono tabular-nums">89d 14h 02m</td>
+                <td><span class="badge badge-soft badge-success badge-sm gap-1.5" data-density-badge><span class="status status-success status-xs"></span>Synced</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/70">
+                <td class="font-semibold">app-bne-02</td>
+                <td class="text-base-content/70">Go API · systemd fleet</td>
+                <td class="font-mono tabular-nums">203.0.113.17</td>
+                <td class="font-mono tabular-nums">6.12.7-lts</td>
+                <td class="font-mono tabular-nums">00d 00h 04m</td>
+                <td><span class="badge badge-soft badge-warning badge-sm gap-1.5" data-density-badge><span class="status status-warning status-xs"></span>Canary patch</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/70">
+                <td class="font-semibold">edge-sgp-03</td>
+                <td class="text-base-content/70">Sarissa perimeter · Standby</td>
+                <td class="font-mono tabular-nums">198.51.100.99</td>
+                <td class="font-mono tabular-nums">6.12.8-lts</td>
+                <td class="font-mono tabular-nums">00d 00h 00m</td>
+                <td><span class="badge badge-soft badge-error badge-sm gap-1.5" data-density-badge><span class="status status-error status-xs"></span>Offline</span></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+
+        <!-- Accordion (collapse-arrow) + Service Pillar Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-5 space-y-2">
+            <h3 class="sg-heading text-base font-bold mb-2">Runbook Accordion (`collapse-arrow`)</h3>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+              <input type="radio" name="runbook_acc" aria-label="How does Sigaint handle zero-downtime kernel updates?" checked />
+              <div class="collapse-title text-sm font-semibold">How does Sigaint handle zero-downtime kernel updates?</div>
+              <div class="collapse-content text-xs text-base-content/75">
+                Every kernel release rolls out via GitOps to a 10% canary cohort first, monitors p99 latency &amp; systemd unit health for 30 minutes, then promotes automatically with instant rollback on drift.
+              </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+              <input type="radio" name="runbook_acc" aria-label="How do I apply Sigaint theme in Tailwind v4 and DaisyUI v5?" />
+              <div class="collapse-title text-sm font-semibold">How do I apply Sigaint's theme in a Tailwind v4 + DaisyUI v5 app?</div>
+              <div class="collapse-content text-xs text-base-content/75">
+                Import <code class="font-mono">dist/css/sigaint-daisyui-plugin.css</code> after <code class="font-mono">@import "tailwindcss";</code> and set <code class="font-mono">data-theme="sigaint-dark"</code> (consoles) or <code class="font-mono">sigaint-light</code> (public sites).
+              </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300">
+              <input type="radio" name="runbook_acc" aria-label="Why are terminal blocks always dark in Light mode?" />
+              <div class="collapse-title text-sm font-semibold">Why are terminal blocks always dark even in Light mode?</div>
+              <div class="collapse-content text-xs text-base-content/75">
+                Mapping DaisyUI's <code class="font-mono">--color-neutral</code> to Obsidian Terminal <code class="font-mono">#070A0E</code> keeps ANSI log highlights crisp and readable across both Light and Dark themes without hardcoding hex values.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <article class="card card-border card-sm bg-base-100 border-base-300 sg-accent-top" data-density-card>
+              <div class="card-body gap-2">
+                <svg class="sc-icon-lg text-info" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <h3 class="sg-heading text-base font-bold">Linux Consulting</h3>
+                <p class="text-xs text-base-content/70">Kernel tuning, RHEL/Debian hardening, WireGuard mesh, and Ansible/Terraform IaC.</p>
+              </div>
+            </article>
+            <article class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+              <div class="card-body gap-2">
+                <svg class="sc-icon-lg text-accent" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <h3 class="sg-heading text-base font-bold">Software Dev</h3>
+                <p class="text-xs text-base-content/70">Production Go, Rust, Python, and TypeScript systems with Primer-grade DaisyUI consoles.</p>
+              </div>
+            </article>
+            <article class="card card-border card-sm bg-base-100 border-base-300" data-density-card>
+              <div class="card-body gap-2">
+                <svg class="sc-icon-lg text-success" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                <h3 class="sg-heading text-base font-bold">Managed Ops</h3>
+                <p class="text-xs text-base-content/70">24/7 fleet observability, automated canary patching, verified backups, and incident response.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07B. Primer UI Patterns: PageHeader, Blankslate, Skeleton & Destructive Confirmation -->
+      <section id="primer-patterns" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">07B — PRIMER UI PATTERNS &amp; PLACEMENT</div>
+          <h2 class="sg-heading text-2xl font-bold">PageHeader Anatomy, Blankslate, Skeleton &amp; Destructive Confirmation</h2>
+          <p class="text-sm text-base-content/70">See <code class="font-mono">docs/09-primer-patterns-and-placement.md</code> for complete layout, action hierarchy, sentence-case formatting, and placement rules.</p>
+        </div>
+
+        <!-- Primer PageHeader + Toolbar Preview -->
+        <div class="rounded-box border border-base-300 bg-base-100 overflow-hidden">
+          <div class="border-b border-base-300 bg-base-200/40 px-5 pt-4 space-y-3">
+            <div class="breadcrumbs text-xs p-0">
+              <ul>
+                <li><a href="#primer-patterns">Sigaint</a></li>
+                <li><a href="#primer-patterns">Managed fleets</a></li>
+                <li class="font-mono text-base-content">au-east-prod</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <h3 class="sg-heading text-xl font-bold">Managed fleet nodes</h3>
+                <span class="badge badge-soft badge-success badge-sm font-mono tabular-nums">48 online</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-sm border-base-300 sc-action-item" data-toast="Exported 48 nodes to CSV">Export CSV</button>
+                <button type="button" class="btn btn-primary btn-sm sc-action-item" data-toast="Opening node provisioning wizard...">Provision node</button>
+              </div>
+            </div>
+            <div role="tablist" class="tabs tabs-border -mb-px text-sm">
+              <a role="tab" class="tab tab-active">Nodes</a>
+              <a role="tab" class="tab">Policies</a>
+              <a role="tab" class="tab">Audit log</a>
+            </div>
+          </div>
+          <div class="p-4 flex flex-wrap items-center justify-between gap-2 bg-base-100 border-b border-base-300">
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="search" aria-label="Filter fleet nodes" class="input input-sm w-60" placeholder="Filter by hostname or CIDR..." />
+              <span class="badge badge-soft badge-neutral badge-sm font-mono">region: au-east</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-base-content/65 font-mono tabular-nums">
+              <span>Showing 1–25 of 48</span>
+              <button type="button" class="btn btn-error btn-xs" id="open-revoke-modal-btn-2">Test destructive modal</button>
+            </div>
+          </div>
+
+          <!-- SplitPageLayout NavList Calibration + Blankslate + Skeleton -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-base-100">
+            <!-- Authentic Primer NavList (detached 4px x 24px gutter pill + neutral row fill + legible badge-ghost) -->
+            <div class="rounded-box border border-base-300 bg-base-200/60 pl-4 pr-3 py-3">
+              <ul class="menu menu-sm w-full gap-0.5 p-0">
+                <li class="menu-title font-mono text-[11px] uppercase tracking-wider">Calibrated NavList</li>
+                <li>
+                  <a class="menu-active" aria-current="page">
+                    <svg class="sc-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+                    <span class="flex-1">Fleet nodes</span>
+                    <span class="badge badge-ghost badge-xs font-mono tabular-nums">48</span>
+                  </a>
+                </li>
+                <li>
+                  <a>
+                    <svg class="sc-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span class="flex-1">Sarissa policies</span>
+                    <span class="badge badge-ghost badge-xs font-mono tabular-nums">12</span>
+                  </a>
+                </li>
+                <li>
+                  <a>
+                    <svg class="sc-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span class="flex-1">Audit log</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-box border border-base-300 bg-base-200/50 py-8 px-5 text-center space-y-2.5">
+              <svg class="w-6 h-6 mx-auto text-base-content/50 stroke-[1.5] fill-none stroke-current" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
+              </svg>
+              <h4 class="sg-heading text-base font-bold">No nodes match this filter</h4>
+              <p class="text-xs text-base-content/70 max-w-xs mx-auto">Primer Blankslate: muted 24px icon, concise sentence-case title, factual description, and one primary CTA.</p>
+              <div class="flex justify-center gap-2 pt-1">
+                <button type="button" class="btn btn-primary btn-xs sc-action-item" data-toast="Filters cleared">Reset filters</button>
+                <button type="button" class="btn btn-ghost btn-xs sc-action-item" data-toast="Opening enrollment docs">View docs</button>
+              </div>
+            </div>
+
+            <div class="rounded-box border border-base-300 bg-base-200/50 p-5 space-y-3" aria-busy="true" aria-label="Loading skeleton preview">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-base-content/65">Primer skeleton loader</span>
+                <span class="badge badge-ghost badge-xs font-mono">zero CLS</span>
+              </div>
+              <div class="skeleton h-4 w-44"></div>
+              <div class="skeleton h-8 w-full"></div>
+              <div class="skeleton h-8 w-full"></div>
+              <div class="skeleton h-8 w-5/6"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. Linux CLI & Terminal Preview -->
+      <section id="cli" class="py-12 space-y-6">
+        <div>
+          <div class="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-1">08 — LINUX CLI &amp; TERMINAL THEME</div>
+          <h2 class="sg-heading text-2xl font-bold">Dark-Anchored `mockup-code` &amp; ANSI 16-Color Palette</h2>
+          <p class="text-sm text-base-content/70">Switch to Light theme above — notice <code>mockup-code bg-neutral text-neutral-content</code> stays Obsidian dark automatically. Matching configs for Ghostty, Alacritty, Kitty, WezTerm, Tmux, Go Lipgloss, and Python Rich live in <code>cli/themes/</code>.</p>
+        </div>
+
+        <div class="mockup-code bg-neutral text-neutral-content border border-base-300 text-xs font-mono">
+          <pre data-prefix="$"><code>systemctl status sigaint-edge.service --no-pager</code></pre>
+          <pre data-prefix="●" class="text-success"><code>sigaint-edge.service — active (running) since 2026-07-14 · 142d uptime</code></pre>
+          <pre data-prefix=" "><code>Endpoint: <span class="text-accent">198.51.100.42:443</span> · Mesh: <span style="color:#A371F7;">wg0 (10.42.0.1/24)</span></code></pre>
+          <pre data-prefix="$"><code>sigaint-fleet verify --cohort canary</code></pre>
+          <pre data-prefix="INFO" class="text-info"><code>Verifying 3 managed Linux hosts (kernel &gt;= 6.12.8-lts)</code></pre>
+          <pre data-prefix="OK" class="text-success"><code>edge-syd-01  198.51.100.42  nftables=synced  p99=3.8ms</code></pre>
+          <pre data-prefix="WARN" class="text-warning"><code>app-bne-02   203.0.113.17   reboot-required  cohort=canary</code></pre>
+          <pre data-prefix="ERR" class="text-error"><code>edge-sgp-03  198.51.100.99  heartbeat missed (failover active)</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-base-300 bg-base-100 py-5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-base-content/70">
+        <div class="inline-flex items-center gap-3">
+          <img id="footer-mark" src="../assets/logos/svg/sigaint-mark-dark.svg" alt="Sigaint" width="26" class="object-contain" />
+          <span>Sigaint Design System v3.0 — Primer Principles · DaisyUI v5 Components · Arctic Blue &amp; Obsidian</span>
+        </div>
+        <div class="font-mono">llms.txt · skills/sigaint-design/SKILL.md · dist/css/sigaint-daisyui-plugin.css</div>
+      </div>
+    </footer>
+
+    <!-- Native DaisyUI v5 Modal -->
+    <dialog id="ai-modal" class="modal">
+      <div class="modal-box max-w-xl bg-base-100 border border-base-300 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="sg-heading text-lg font-bold">Using Sigaint v3.0 in Fairway &amp; AI Projects</h3>
+          <form method="dialog">
+            <button class="btn btn-xs btn-ghost btn-square" aria-label="Close">
+              <svg class="w-4 h-4 stroke-[1.5] fill-none stroke-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </form>
+        </div>
+        <p class="text-xs text-base-content/75">Register the self-contained Agent Skill in <code>.agents/skills.json</code> and import the DaisyUI v5 plugin theme:</p>
+        <div class="mockup-code bg-neutral text-neutral-content border border-base-300 text-xs font-mono">
+          <pre data-prefix="1"><code>// .agents/skills.json</code></pre>
+          <pre data-prefix="2" class="text-accent"><code>{ "entries": [{ "path": "/home/mhahl/Developer/sigaint-design/skills" }] }</code></pre>
+          <pre data-prefix="3"><code>/* src/app.css (Tailwind v4 + DaisyUI v5 package build) */</code></pre>
+          <pre data-prefix="4" class="text-success"><code>@import "tailwindcss"; @import "./sigaint-daisyui-plugin.css";</code></pre>
+        </div>
+        <div class="modal-action mt-2">
+          <form method="dialog">
+            <button class="btn btn-primary btn-sm">Done</button>
+          </form>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- Primer Destructive Confirmation Modal (Cancel left, Danger right) -->
+    <dialog id="revoke-modal" class="modal">
+      <div class="modal-box max-w-md bg-base-100 border border-base-300 space-y-3">
+        <h3 class="sg-heading text-lg font-bold">Revoke API key "prod-deploy-01"?</h3>
+        <p class="text-xs text-base-content/75 leading-relaxed">
+          Any CI/CD pipeline or Ansible runner authenticating with this key will receive <code class="font-mono">HTTP 401</code> immediately. This action cannot be undone.
+        </p>
+        <div class="modal-action mt-3">
+          <form method="dialog" class="flex gap-2">
+            <button class="btn btn-sm border-base-300">Cancel</button>
+            <button type="submit" class="btn btn-error btn-sm sc-action-item" data-toast="API key prod-deploy-01 revoked">Revoke API key</button>
+          </form>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- DaisyUI v5 Toast -->
+    <div id="sc-toast-wrap" class="toast toast-end toast-bottom z-50 hidden">
+      <div class="alert alert-info py-2 px-4 text-xs font-mono shadow-lg">
+        <span id="sc-toast-msg"></span>
+      </div>
+    </div>
+
+    <script src="showcase.js"></script>
+  </body>
+</html>

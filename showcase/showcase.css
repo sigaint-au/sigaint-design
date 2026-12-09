@@ -1,0 +1,40 @@
+/* Sigaint Design System v3.0 — Showcase Typography & Clearspace Overlay */
+
+body {
+  font-family: var(--fontStack-sansSerif, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+code, pre, kbd {
+  font-family: var(--fontStack-monospace, 'JetBrains Mono', ui-monospace, monospace);
+}
+
+.sc-icon,
+.sc-icon-lg {
+  display: inline-block;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+.sc-icon { width: 1rem; height: 1rem; }
+.sc-icon-lg { width: 1.5rem; height: 1.5rem; }
+
+.sc-hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/patterns/svg/sigaint-pattern-blueprint-dark.svg");
+  background-size: 128px 128px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+[data-color-mode="light"] .sc-hero-pattern {
+  background-image: url("../assets/patterns/svg/sigaint-pattern-blueprint-light.svg");
+}
+
+.show-clearspace .sc-clearspace-box {
+  padding: 18px;
+  outline: 1px dashed #22D3EE;
+  background: rgba(34, 211, 238, 0.08);
+}

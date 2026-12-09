@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <title>Sigaint Engineering Grid Pattern (Light)</title>
+  <!-- 24px minor hairlines -->
+  <path d="M24 0V96M48 0V96M72 0V96M0 24H96M0 48H96M0 72H96" stroke="#E5ECF2" stroke-width="1" opacity="0.85"/>
+  <!-- 96px major border hairline -->
+  <path d="M96 0V96M0 96H96" stroke="#D0D9E2" stroke-width="1" opacity="0.9"/>
+  <!-- Subtle intersection dots -->
+  <circle cx="48" cy="48" r="1.25" fill="#0B63CE" opacity="0.28"/>
+  <circle cx="96" cy="96" r="1.5" fill="#D0D9E2" opacity="0.9"/>
+</svg>

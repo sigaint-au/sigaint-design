@@ -1,0 +1,68 @@
+/* ==========================================================================
+ * Sigaint Design System v3.0 — Generated File (DO NOT EDIT DIRECTLY)
+ * Source: tokens/*.tokens.json | Build: npm run build:tokens
+ * Architecture: GitHub Primer Functional Tokens (Arctic Blue & Obsidian)
+ * ========================================================================== */
+
+/* Sigaint Print & PDF Proposal Stylesheet
+ * Ensures dark-mode pages print crisply on A4/Letter paper with monochrome logos
+ * and high-contrast typography.
+ */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 18mm 16mm;
+  }
+
+  :root,
+  [data-color-mode],
+  [data-theme] {
+    color-scheme: light !important;
+    --bgColor-default: #FFFFFF !important;
+    --bgColor-muted: #F6F8FA !important;
+    --bgColor-inset: #F0F3F6 !important;
+    --fgColor-default: #05080D !important;
+    --fgColor-muted: #364252 !important;
+    --fgColor-accent: #054EA8 !important;
+    --fgColor-link: #054EA8 !important;
+    --borderColor-default: #9AA8B8 !important;
+    --borderColor-muted: #CBD4DF !important;
+    --sigaint-surface-terminal: #F6F8FA !important;
+    --sigaint-fgColor-terminal: #05080D !important;
+    --sigaint-borderColor-terminal: #9AA8B8 !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #05080D !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide interactive web chrome */
+  nav, .no-print, [data-no-print], button.sg-btn:not(.print-keep) {
+    display: none !important;
+  }
+
+  /* Keep architectural sections and code blocks intact across page breaks */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .sg-card, .sg-box, .sg-terminal, .sg-banner, .sg-table-wrap, pre, blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--fontStack-monospace);
+    font-size: 8.5pt;
+    color: #526071;
+  }
+}
