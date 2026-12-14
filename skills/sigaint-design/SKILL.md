@@ -74,7 +74,7 @@ skill directory:
 
 ### Step 4: Pre-Delivery QA Checklist
 - [ ] All UI components use idiomatic DaisyUI v5 classes (`btn`, `badge-soft`, `card-border`, `alert-soft`, `fieldset`, `table`, `stats`, `mockup-code`).
-- [ ] Page follows Primer `PageLayout`, `SplitPageLayout`, or 12-col Bento with max 1 `PageHeader`, max 1 `btn-primary` per header/dialog, and max 1 visible banner.
+- [ ] Page follows Primer `PageLayout` (`medium`/`large`/`xlarge`/`full`), `SplitPageLayout` (fluid `w-full` right workspace; local `max-w-*` on prose/forms only), or 12-col Bento with max 1 `PageHeader`, max 1 `btn-primary` per header/dialog, and max 1 visible banner.
 - [ ] Dialog actions are right-aligned (`Cancel` left, Primary/Error right); destructive actions require modal confirmation; submit buttons are never preemptively disabled.
 - [ ] Sentence case used on headings, buttons, tabs, and visible `<label for="...">` form fields; Blankslate used for empty states and `skeleton` for loading.
 - [ ] Both `sigaint-light` and `sigaint-dark` render cleanly with `1px` `border-base-300` hairlines and WCAG AA+ contrast.

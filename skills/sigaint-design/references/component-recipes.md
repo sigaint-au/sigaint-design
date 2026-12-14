@@ -308,7 +308,9 @@ Because `--color-neutral` is `#070A0E` and `--color-neutral-content` is `#E6EDF3
 
 ---
 
-## 6B. Collapsible `SplitPageLayout` Rail (`w-64 ↔ w-16`) + `PageHeader`
+## 6B. Collapsible `SplitPageLayout` Rail (`w-64 ↔ w-16`) + Fluid `PageHeader` (`width="full"`)
+
+Matches GitHub Primer's full-bleed `SplitPageLayout`: both `PageHeader` and `<main>` default to `w-full` flush with the sidebar divider (`px-4 sm:px-6 lg:px-8`), never capped with a hardcoded `max-w-7xl mx-auto`. Inside `<main>`, apply `max-w-3xl` or `max-w-5xl` **locally** only on narrow settings forms or long-form reading sections.
 
 Active `.menu-active` / `[aria-current="page"]` renders authentic GitHub Primer `NavList` geometry: a calm `~8%` neutral row fill on `<a>` plus a detached `4px × 24px` Arctic Blue vertical pill at `left: -8px` on the parent `<li>::before` (zero curved corner stripes and zero `.tooltip` collision on collapsed `w-16` icon links; keep at least `12px` / `p-3` horizontal gutter on the sidebar container):
 
@@ -316,9 +318,9 @@ Active `.menu-active` / `[aria-current="page"]` renders authentic GitHub Primer 
 <div class="drawer lg:drawer-open min-h-screen bg-base-200">
   <input id="nav-drawer" type="checkbox" class="drawer-toggle" />
   <div class="drawer-content flex flex-col min-w-0">
-    <!-- PageHeader: 1 per view; leading breadcrumbs + title, trailing actions (primary rightmost), bottom tabs-border -->
-    <div class="border-b border-base-300 bg-base-100 px-6 pt-5">
-      <div class="max-w-7xl mx-auto space-y-3">
+    <!-- PageHeader: 1 per view; full-width flush to sidebar in SplitPageLayout (Primer width="full") -->
+    <div class="border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="w-full space-y-3">
         <div class="breadcrumbs text-xs p-0">
           <ul>
             <li><a href="#">Sigaint</a></li>
@@ -343,7 +345,8 @@ Active `.menu-active` / `[aria-current="page"]` renders authentic GitHub Primer 
         </div>
       </div>
     </div>
-    <main class="max-w-7xl w-full mx-auto p-6">
+    <!-- Fluid Primer workspace: full width for tables/logs/Bento; wrap narrow forms locally in max-w-3xl / max-w-5xl -->
+    <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       <!-- Toolbar + Titled Table Card / Bento / Blankslate -->
     </main>
   </div>

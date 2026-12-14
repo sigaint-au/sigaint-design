@@ -8,17 +8,20 @@ Sigaint follows **GitHub Primer's behavioral and structural UI patterns** (`prim
 
 Every Sigaint application screen must use one of three canonical Primer layout archetypes:
 
-### A. `PageLayout` (Standard Content & Console Pages)
-Used for dashboards, settings, consulting pages, documentation, and resource details.
-- **Container Max Width**:
-  - Standard reading / settings / forms: `max-w-5xl` (`1024px`, matching Primer `large` `1012px`).
-  - Dense consoles, fleet tables, Bento dashboards: `max-w-7xl` (`1280px`, matching Primer `xlarge`).
+### A. `PageLayout` (Standard Content, Consulting & Top-Level Pages)
+Used for consulting pages, documentation, resource details, standalone dashboards, and settings without a persistent app sidebar.
+- **Primer `containerWidth` Tiers** (choose per view—never hardcode one width globally):
+  - `medium` (`max-w-3xl` / `768px`): Narrow focused flows, wizards, single-column forms.
+  - `large` (`max-w-5xl` / `1024px`, matching Primer `1012px`): Standard reading, documentation, settings pages.
+  - `xlarge` (`max-w-7xl` / `1280px`): Consulting/marketing pages and bounded overview dashboards.
+  - `full` (`w-full`, no `max-w`): Full-bleed operational tables, log viewers, and dense consoles with responsive gutters (`px-4 sm:px-6 lg:px-8`).
 - **Regions**: Global `navbar` (`56px` / `min-h-14`) → Optional single System Banner → `PageHeader` → Main Content (+ optional `256px` left or right rail on `lg+`) → Footer.
 
-### B. `SplitPageLayout` (List-Detail, Sidebar Navigation & Heavy Filtering)
-Used for host fleets, log explorers, documentation portals, and multi-section settings.
-- **Left Pane (`w-64` / `256px`–`288px`)**: Flushed to the left edge with an independent vertical scroll container (`border-r border-base-300 bg-base-200`). Never creates nested dual scrollbars with the main pane.
-- **Right Content Pane**: Fluid workspace (`flex-1 min-w-0`), internally constrained to `max-w-7xl mx-auto p-6`.
+### B. `SplitPageLayout` (Application Consoles, Sidebar Navigation & Heavy Filtering)
+Used for host fleets, log explorers, documentation portals, and multi-section operational consoles. Matches GitHub Primer's full-bleed `SplitPageLayout` anatomy:
+- **Left Pane (`w-64` / `256px`–`288px`, collapsible to `w-16` icon rail)**: Flushed to the left viewport edge with an independent vertical scroll container (`border-r border-base-300 bg-base-100`). Never creates nested dual scrollbars with the main pane.
+- **Right Content Pane (`width="full"` by default)**: Fluid `100%` workspace (`flex-1 min-w-0 w-full`). **Do NOT hardcode `max-w-7xl mx-auto`** on `PageHeader` or `<main>`—keep both flush to the sidebar edge with responsive horizontal padding (`px-4 sm:px-6 lg:px-8` / `p-4 sm:p-6`) so fleet tables, log streams, and Bento grids use the full viewport on 1080p, 1440p, and ultrawide displays.
+- **Local Readability Constraints**: Inside a fluid `SplitPageLayout` workspace, constrain **only** narrow sub-views locally (e.g., `max-w-2xl` on body paragraphs, `max-w-3xl` or `max-w-5xl` left-aligned on single-column settings forms) rather than capping the entire workspace shell.
 - **Responsive Collapse (`< lg`)**: Left pane collapses cleanly into a DaisyUI `drawer` triggered from the `navbar-start`.
 
 ### C. Asymmetric 12-Col Bento Grid (Executive & Operational Overviews)

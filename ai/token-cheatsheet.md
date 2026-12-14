@@ -40,12 +40,19 @@ Primary component framework: **DaisyUI v5** (Tailwind CSS v4) styled with **GitH
 | `--radius-box` | `0.5rem` (`8px`) | Cards, alerts, modals (`--borderRadius-large`) |
 | `--size-selector` / `--size-field` | `0.25rem` (`4px`) | Primer 4px spatial grid (`sm` = 32px, `md` = 40px) |
 
-## 4. Dual Density Quick Reference (DaisyUI v5 Modifiers)
+## 4. Dual Density & Primer Container Widths
 
 | Context | Buttons | Inputs | Tables | Cards | Badges |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Compact Console** *(Primer Engineering)* | `btn-sm` (`32px`) | `input-sm` | `table-sm` | `card-sm` | `badge-sm` |
 | **Comfortable Marketing / Docs** | `btn-md` (`40px`) | `input-md` | `table-md` | `card-md` | `badge-md` |
+
+| Primer `containerWidth` | Token / Value | Tailwind Class | Approved Scope |
+| :--- | :--- | :--- | :--- |
+| `medium` | `--container-md` (`768px`) | `max-w-3xl` | Focused forms, wizards, narrow reading columns |
+| `large` | `--container-lg` (`1012px`) | `max-w-5xl` | Docs, prose, standard settings `PageLayout` |
+| `xlarge` | `--container-xl` (`1280px`) | `max-w-7xl` | Consulting/marketing pages & bounded overviews |
+| `full` | `--container-full` (`100%`) | `w-full` *(no `max-w`)* | **`SplitPageLayout` default**, consoles, fleet tables, log viewers |
 
 ## 5. Theme Names (All 4 WCAG AA/AAA Verified)
 

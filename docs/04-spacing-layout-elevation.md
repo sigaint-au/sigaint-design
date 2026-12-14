@@ -28,6 +28,22 @@ You can scope `data-density` on `<html>` or on any individual `<section>`.
 
 ---
 
+## Primer Container Widths (`containerWidth`)
+
+Sigaint adopts GitHub Primer's explicit container width scale rather than hardcoding a single workspace `max-width`:
+
+| Token | Value | Tailwind Class | Primer `containerWidth` | Approved Use |
+| :--- | :--- | :--- | :--- | :--- |
+| `--container-sm` | `640px` | `max-w-xl` | — | Narrow auth cards, dialogs, focused single-column flows |
+| `--container-md` | `768px` | `max-w-3xl` | `medium` | Focused wizards, single-column settings forms, narrow reading views |
+| `--container-lg` | `1012px` | `max-w-5xl` | `large` | Documentation, editorial prose, standard settings `PageLayout` |
+| `--container-xl` | `1280px` | `max-w-7xl` | `xlarge` | Public consulting/marketing pages & bounded overview `PageLayout` |
+| `--container-full` | `100%` | `w-full` *(no `max-w`)* | `full` | **`SplitPageLayout` default**, operational consoles, fleet tables, log viewers, wide dashboards |
+
+**Primer Fluid Workspace Rule**: Never hardcode `max-w-7xl mx-auto` around a `SplitPageLayout` right pane or its `PageHeader`. Let the shell span `100%` width with consistent responsive gutters (`px-4 sm:px-6 lg:px-8`), and constrain readable prose (`max-w-2xl` / `max-w-prose`) or narrow settings forms (`max-w-3xl` / `max-w-5xl`) **locally** inside `<main>`.
+
+---
+
 ## Architectural Radii & 1px Hairlines
 
 | Token | Value | Use For |

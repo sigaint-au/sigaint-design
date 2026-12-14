@@ -57,10 +57,11 @@
     "strokeWidth": { "$type": "dimension", "$value": "1.5px", "$description": "Standard Lucide stroke weight" }
   },
   "container": {
-    "sm": { "$type": "dimension", "$value": "640px" },
-    "md": { "$type": "dimension", "$value": "768px" },
-    "lg": { "$type": "dimension", "$value": "1012px", "$description": "Primer standard content width" },
-    "xl": { "$type": "dimension", "$value": "1280px", "$description": "Primer wide dashboard & marketing width" }
+    "sm": { "$type": "dimension", "$value": "640px", "$description": "Narrow dialogs, auth cards, focused single-column flows" },
+    "md": { "$type": "dimension", "$value": "768px", "$description": "Primer medium — focused forms, wizards, readable prose columns (max-w-3xl)" },
+    "lg": { "$type": "dimension", "$value": "1012px", "$description": "Primer large — standard reading, documentation, settings pages (max-w-5xl)" },
+    "xl": { "$type": "dimension", "$value": "1280px", "$description": "Primer xlarge — consulting/marketing pages & bounded overviews (max-w-7xl)" },
+    "full": { "$type": "dimension", "$value": "100%", "$description": "Primer full — fluid workspaces, SplitPageLayout consoles, fleet tables, log viewers (w-full)" }
   },
   "zIndex": {
     "base": { "$type": "number", "$value": "0" },

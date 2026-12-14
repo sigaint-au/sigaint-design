@@ -4,7 +4,7 @@
     "version": "3.0.0",
     "architecture": "GitHub Primer Functional Tokens",
     "palette": "Arctic Blue & Obsidian",
-    "generatedAt": "2026-12-09T03:44:47.893Z"
+    "generatedAt": "2026-12-14T09:49:37.934Z"
   },
   "base": {
     "base.color.white": "#FFFFFF",
@@ -165,6 +165,7 @@
     "container.md": "768px",
     "container.lg": "1012px",
     "container.xl": "1280px",
+    "container.full": "100%",
     "zIndex.base": "0",
     "zIndex.sticky": "100",
     "zIndex.dropdown": "200",

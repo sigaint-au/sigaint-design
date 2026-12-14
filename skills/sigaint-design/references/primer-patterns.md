@@ -8,8 +8,8 @@ Mandatory behavioral & structural rules for AI agents building Sigaint UIs with 
 
 | Archetype | When to Use | DaisyUI v5 + Tailwind v4 Structure |
 | :--- | :--- | :--- |
-| **`PageLayout`** | Dashboards, settings, consulting pages, resource details | Sticky `navbar` (`min-h-14`) → optional 1 Banner → `PageHeader` → `max-w-5xl` (docs/settings) or `max-w-7xl` (consoles) content |
-| **`SplitPageLayout`** | Host fleets, log viewers, multi-tab settings, docs | `drawer lg:drawer-open`: sticky left `w-64 bg-base-100 border-r border-base-300` pane (collapsible to `w-16` icon rail with `.tooltip-right`) + fluid right content (`bg-base-200`, `max-w-7xl mx-auto p-6`) |
+| **`PageLayout`** | Consulting pages, docs, settings, standalone overviews | Sticky `navbar` (`min-h-14`) → optional 1 Banner → `PageHeader` → Primer `containerWidth`: `max-w-3xl` (`medium`, narrow forms), `max-w-5xl` (`large`, docs/settings), `max-w-7xl` (`xlarge`, marketing/overviews), or `w-full` (`full`, dense consoles/tables) |
+| **`SplitPageLayout`** | Host fleets, log viewers, multi-tab consoles, admin apps | `drawer lg:drawer-open`: sticky left `w-64 bg-base-100 border-r border-base-300` pane (collapsible to `w-16` icon rail with `.tooltip-right`) + **fluid `full`-width right workspace** (`bg-base-200`, `w-full px-4 sm:px-6 lg:px-8` — **never** cap the shell with `max-w-7xl mx-auto`; constrain only prose/forms locally with `max-w-3xl`/`max-w-5xl`) |
 | **12-Col Bento** | Executive / operational overview (3–8 asymmetric tiles) | `grid grid-cols-1 lg:grid-cols-12 gap-4` with 1 dominant tile (`lg:col-span-7` + `.sg-accent-top`) + supporting `card-border` tiles |
 
 - **Strict `PageHeader` Rule**: Exactly **1** `PageHeader` per view. **NEVER** place a `PageHeader` inside a modal, drawer, or card.
